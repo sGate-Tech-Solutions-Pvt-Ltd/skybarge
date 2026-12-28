@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos } from '../data/photos';
+import { company, coreValues, vision, mission, stats } from '../data/site';
+---
+<Base title="About us" description="Founded in Delhi on 18 January 2004 by Nishchal Bahl and Mayank Gupta, SkyBarge Freight provides freight forwarding, warehousing, customs clearance and more.">
+  <PageHero title="About us" crumbs={[{ label: 'About us' }]} intro={`“${company.tagline}”`} />
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <p class="kicker">Our story</p>
+        <h2>Two decades of freight, from Delhi to the world</h2>
+        <p class="lede">
+          Founded on {company.foundedDate} by {company.founders.join(' and ')}, SkyBarge started with air exports out of Delhi.
+        </p>
+        <p>
+          Today we cover every part of air and sea exports and imports, with offices across India and partners worldwide.
+          Our services include Freight Forwarding, Warehousing, Customs Clearance, Certificate of Origin, Phytosanitary Services &amp; more.
+        </p>
+        <ul class="nums">
+          {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+        </ul>
+      </div>
+      <Picture src={photos.inspection} formats={['avif', 'webp']} widths={[420, 680]} sizes="(max-width: 860px) 92vw, 440px"
+        alt="Two SkyBarge staff checking shipment paperwork beside containers" loading="eager" class="story__photo" />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Why choose us</p>
+        <h2>Our core values</h2>
+      </div>
+      <ul class="values">
+        {coreValues.map((v, i) => (
+          <li>
+            <span class="values__mark" aria-hidden="true"></span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap vm">
+      <div class="vm__card vm__card--vision">
+        <p class="kicker">Our vision</p>
+        <ul>
+          {vision.map((v) => <li>{v}</li>)}
+        </ul>
+      </div>
+      <div class="vm__card">
+        <p class="kicker">Our mission</p>
+        <p class="vm__mission">{mission}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s solve your next shipment" text="Tell us about your cargo and we will suggest the right route and mode." />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .story :global(.story__photo) { width: 100%; height: auto; border-radius: calc(var(--radius) * 2); }
+  .nums { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .nums li { border-top: 3px solid var(--sky); padding-top: 0.75rem; display: grid; }
+  .nums strong { font: 700 2.2rem/1 var(--font-display); color: var(--deep); }
+  .nums span { font-size: var(--step--1); color: var(--muted); }
+
+  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .values li { background: var(--white); border-radius: var(--radius); padding: 1.75rem; border: 1px solid var(--line); }
+  .values__mark {
+    display: block; width: 1.6rem; height: 2rem; margin-bottom: 1rem; background: var(--sky);
+    clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%);
+  }
+  .values p { color: var(--muted); margin: 0; }
+
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .vm__card { border-radius: calc(var(--radius) * 2); padding: clamp(1.75rem, 4vw, 2.75rem); background: var(--mist); }
+  .vm__card--vision { background: var(--deep); color: var(--white); }
+  .vm__card--vision .kicker { color: #bfe3f6; }
+  .vm__card--vision .kicker::before { background: #bfe3f6; }
+  .vm__card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+  .vm__card li { font: 600 1.35rem/1.25 var(--font-display); padding-left: 1rem; border-left: 3px solid var(--sky); }
+  .vm__mission { font-size: var(--step-1); line-height: 1.55; color: var(--slate); margin: 0; }
+
+  @media (max-width: 860px) {
+    .story, .vm, .values { grid-template-columns: 1fr; }
+    .nums { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
