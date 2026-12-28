@@ -1,0 +1,151 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/site';
+// Preload the two fonts used above the fold, so text renders without a late swap.
+import barlow400 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import condensed700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+
+interface Props {
+  /** Full <title>. Keep under ~60 characters, main keyword first. */
+  title?: string;
+  /** Meta description. Aim for 140-160 characters. */
+  description?: string;
+  image?: string;
+  /** Breadcrumb trail for inner pages (Home is added automatically). */
+  crumbs?: { label: string; href: string }[];
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title = 'SkyBarge Freight | International Freight Forwarder in India',
+  description = 'Delhi-based international freight forwarder since 2004. Air and sea freight, customs clearance, warehousing and project cargo from 10 cities across India.',
+  image = '/images/og-image.jpg',
+  crumbs = [],
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).toString();
+const ogImage = new URL(image, site).toString();
+const orgId = new URL('/#organization', site).toString();
+
+const organization = {
+  '@type': 'Organization',
+  '@id': orgId,
+  name: company.name,
+  alternateName: [company.brand, 'SkyBarge Freight', 'Sky-Barge'],
+  url: site.toString(),
+  logo: new URL('/images/skybarge-logo.png', site).toString(),
+  image: ogImage,
+  slogan: company.tagline,
+  description: 'International freight forwarder headquartered in New Delhi, India, offering air and sea freight, customs clearance, warehousing and project cargo since 2004.',
+  email: company.email,
+  telephone: company.phoneHref,
+  foundingDate: '2004-01-18',
+  founder: company.founders.map((name) => ({ '@type': 'Person', name })),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '2nd Floor, 06 Club Drive Road, Ghitorni',
+    addressLocality: 'New Delhi',
+    postalCode: '110030',
+    addressCountry: 'IN',
+  },
+  areaServed: 'Worldwide',
+  contactPoint: [{ '@type': 'ContactPoint', telephone: company.phoneHref, email: company.email, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi'] }],
+  sameAs: company.social.map((s) => s.href),
+};
+
+const graph: Record<string, unknown>[] = [organization];
+if (Astro.url.pathname === '/') {
+  graph.push({
+    '@type': 'WebSite',
+    '@id': new URL('/#website', site).toString(),
+    url: site.toString(),
+    name: 'SkyBarge Freight',
+    publisher: { '@id': orgId },
+    inLanguage: 'en-IN',
+  });
+}
+if (crumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: new URL(c.href, site).toString(),
+    })),
+  });
+}
+graph.push(...schema);
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <!-- Keep preview/dev copies (e.g. *.workers.dev) out of Google: only the live domain is indexable. -->
+    <script is:inline>
+      if (!/(^|\.)skybarge\.in$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+        var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+      }
+    </script>
+
+    <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={condensed700} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="theme-color" content="#1f72a4" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SkyBarge Freight" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SkyBarge Freight: we buy problems and sell solutions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--deep);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+  }
+  .skip:focus { top: 1rem; }
+</style>

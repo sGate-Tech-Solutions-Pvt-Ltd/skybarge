@@ -1,0 +1,277 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import LogoWall from '../components/LogoWall.astro';
+import CarrierStrip from '../components/CarrierStrip.astro';
+import WorldMap from '../components/WorldMap.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { photos } from '../data/photos';
+import {
+  company, process, specializations, beyondCargo, clients, networks, affiliations, airlines, shippingLines,
+} from '../data/site';
+
+const stepIcons = ['enquiry', 'quote', 'documents', 'customs', 'transit', 'delivery'];
+---
+<Base>
+  <Hero />
+
+  <!-- Services: sub-points open in a dropdown on each card -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">What we do</p>
+        <h2>One partner for freight, customs and storage</h2>
+        <p class="lede">Open any card to see everything included.</p>
+      </div>
+      <ServiceCards headingLevel={3} />
+    </div>
+  </section>
+
+  <!-- Process graphic -->
+  <section class="section section--deep process">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">How it works</p>
+        <h2>From enquiry to delivery in six steps</h2>
+      </div>
+      <ol class="steps">
+        {process.map((p, i) => (
+          <li>
+            <span class="steps__icon"><Icon name={stepIcons[i]} size={28} /></span>
+            <span class="steps__num">Step {i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Our specialization (product portfolio) -->
+  <section class="section" id="specialization">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Our specialization</p>
+        <h2>Cargo we know inside out</h2>
+        <p class="lede">Products we move every week, with the paperwork each one needs.</p>
+      </div>
+      <ul class="spec">
+        {specializations.map((s) => (
+          <li>
+            <span class="spec__icon"><Icon name={s.icon} size={30} /></span>
+            <h3>{s.title}</h3>
+            {s.note && <p>{s.note}</p>}
+          </li>
+        ))}
+        <li class="spec__ask">
+          <h3>Something else?</h3>
+          <p>Tell us what you ship and we will find the way.</p>
+          <a href="#quote">Ask us</a>
+        </li>
+      </ul>
+
+      <div class="beyond">
+        <Picture src={photos.team} formats={['avif', 'webp']} widths={[480, 760]} sizes="(max-width: 860px) 92vw, 460px"
+          alt="Team members joining hands" loading="lazy" class="beyond__photo" />
+        <div class="beyond__body">
+          <h3>Beyond regular cargo</h3>
+          <p>Our team has hands-on experience with complex, out-of-the-ordinary moves.</p>
+          <ul>
+            {beyondCargo.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients, full colour -->
+  <section class="section section--mist" id="clients">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Our clients</p>
+        <h2>Trusted across industries</h2>
+        <p class="lede">Automobiles, OEMs, machinery, medical equipment, textiles and stone handicrafts.</p>
+      </div>
+      <LogoWall items={clients} folder="clients" min="9.6rem" centered />
+    </div>
+  </section>
+
+  <!-- Network partners + animated map -->
+  <section class="section" id="network">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Network partners</p>
+        <h2>Partners in almost every country</h2>
+        <p class="lede">Member forwarders at major airports and seaports worldwide.</p>
+      </div>
+      <WorldMap />
+      <div class="network-logos">
+        <LogoWall items={networks} folder="networks" captions min="12rem" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Affiliations -->
+  <section class="section section--mist" id="affiliations">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Affiliations</p>
+        <h2>Accredited, certified and registered</h2>
+      </div>
+      <LogoWall items={affiliations} folder="affiliations" captions min="15rem" />
+    </div>
+  </section>
+
+  <!-- Carrier partners -->
+  <section class="section" id="carriers">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Carrier partners</p>
+        <h2>Leading airlines and shipping lines</h2>
+        <p class="lede">Speedy, secure and economical space on the routes you need.</p>
+      </div>
+      <h3 class="strip-title"><Icon name="plane" size={22} /> Airlines</h3>
+      <CarrierStrip items={airlines} folder="airlines" label="Airline partners" />
+      <h3 class="strip-title"><Icon name="ship" size={22} /> Shipping lines</h3>
+      <CarrierStrip items={shippingLines} folder="shipping" label="Shipping line partners" reverse />
+    </div>
+  </section>
+
+  <!-- News & events teaser -->
+  <section class="section section--mist news">
+    <div class="wrap news__grid">
+      <div>
+        <p class="kicker">News & events</p>
+        <h2>Geo Cargo Alliance conference 2026</h2>
+        <p class="lede">Kuala Lumpur, Malaysia, 22 to 25 May 2026.</p>
+        <p>Our team joined member forwarders from across the network to meet partners face to face and open new trade lanes for our clients.</p>
+        <a class="btn btn--ghost" href="/news-events/">See all news & events</a>
+      </div>
+      <div class="news__photos">
+        <Picture src={photos.gcaStage} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 520px"
+          alt="SkyBarge with fellow members on stage at the Geo Cargo Alliance conference" loading="lazy" />
+        <Picture src={photos.gcaSpeech} formats={['avif', 'webp']} widths={[320, 520]} sizes="(max-width: 860px) 45vw, 255px"
+          alt="Mr. Nishchal Bahl, CEO, addressing the network" loading="lazy" />
+        <Picture src={photos.gcaMeeting} formats={['avif', 'webp']} widths={[320, 520]} sizes="(max-width: 860px) 45vw, 255px"
+          alt="One-to-one partner meeting at the conference" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="section quote-section" id="quote">
+    <div class="wrap quote__grid">
+      <div>
+        <p class="kicker">Get a quote</p>
+        <h2>Tell us what you are shipping</h2>
+        <p class="lede">We reply within one working day.</p>
+        <p>
+          Prefer to talk? Call <a href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a>
+          or email <a href={`mailto:${company.email}`}>{company.email}</a>.
+        </p>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Process */
+  .steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem;
+    counter-reset: step;
+  }
+  .steps li { position: relative; padding-right: 1rem; }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute; top: 1.55rem; left: 3.75rem; right: -0.25rem;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 6px, transparent 6px 11px);
+  }
+  .steps__icon {
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 3.2rem; height: 3.2rem; border-radius: 50%;
+    background: var(--white); color: var(--deep);
+    margin-bottom: 1rem;
+  }
+  .steps__num { display: block; font-size: var(--step--1); color: #eaf5fc; font-weight: 600; }
+  .steps h3 { font-size: 1.45rem; margin: 0.15rem 0 0.35rem; }
+  .steps p { color: #eaf5fc; font-size: 0.95rem; margin: 0; }
+
+  /* Specialization */
+  .spec { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .spec .spec__ask { background: var(--deep); border-color: var(--deep); display: flex; flex-direction: column; justify-content: center; }
+  .spec__ask h3 { color: var(--white); }
+  .spec__ask p { color: #eaf5fc !important; }
+  .spec__ask a { color: var(--white); font-weight: 600; margin-top: 0.6rem; }
+  .spec li { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; background: var(--white); }
+  .spec__icon {
+    display: grid; place-items: center;
+    width: 3.2rem; height: 3.2rem; border-radius: 12px;
+    background: var(--mist); color: var(--deep);
+    margin-bottom: 0.9rem;
+  }
+  .spec h3 { font-size: 1.3rem; margin: 0; }
+  .spec p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+  .beyond {
+    margin-top: 2.5rem;
+    display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center;
+    background: var(--deep);
+    border-radius: calc(var(--radius) * 2);
+    overflow: hidden;
+  }
+  .beyond :global(.beyond__photo) { width: 100%; height: 100%; object-fit: cover; }
+  .beyond__body { padding: clamp(1.75rem, 4vw, 3rem); color: var(--white); }
+  .beyond h3 { color: var(--white); font-size: var(--step-3); }
+  .beyond p { color: #eaf5fc; }
+  .beyond ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .beyond li {
+    font: 600 1.4rem/1.2 var(--font-display);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .beyond li::before {
+    content: ''; width: 0.7rem; height: 0.9rem; background: var(--sky); flex: none;
+    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  }
+
+  /* Network */
+  .network-logos { margin-top: 2.5rem; }
+
+  /* Carriers */
+  .strip-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--slate); }
+  .strip-title :global(svg) { color: var(--sky); }
+
+  /* News */
+  .news__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .news__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .news__photos :global(picture:first-child) { grid-column: 1 / -1; }
+  .news__photos :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); aspect-ratio: 16 / 10; }
+
+  /* Quote */
+  .quote__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+
+  @media (max-width: 960px) { .spec { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px) { .spec { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) {
+    .steps { grid-template-columns: repeat(3, 1fr); row-gap: 2rem; }
+    .steps li:nth-child(3)::after { display: none; }
+  }
+  @media (max-width: 860px) {
+    .beyond, .news__grid, .quote__grid { grid-template-columns: 1fr; }
+    .beyond :global(.beyond__photo) { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps li { display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 1rem; padding: 0 0 1.5rem; }
+    .steps__icon { grid-row: span 3; margin: 0; }
+    .steps li:not(:last-child)::after { top: 3.4rem; bottom: 0.2rem; left: 1.55rem; right: auto; width: 2px; height: auto;
+      background: repeating-linear-gradient(180deg, rgba(255,255,255,0.55) 0 6px, transparent 6px 11px); }
+    .steps li:nth-child(3)::after { display: block; }
+  }
+</style>

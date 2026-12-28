@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { company, services, branches, subOffices } from '../data/site';
+import { logo } from '../data/logos';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo">
+        <Image src={logo('logo', 'skybarge-logo-tagline')} alt={`${company.brand} home: ${company.tagline}`} height={54} densities={[1, 2]} loading="lazy" />
+      </a>
+      <p>International freight forwarding, customs clearance and logistics from India since {company.founded}.</p>
+      <ul class="social">
+        {company.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Offices</h2>
+      <ul>
+        {branches.map((b) => <li><a class="u" href="/contact-us/">{b.city}</a> <span>{b.role.toLowerCase()}</span></li>)}
+      </ul>
+      <p class="footer__sub">Sub-offices: {subOffices.join(', ')}</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <address>{company.address.map((l) => <>{l}<br /></>)}</address>
+      <ul class="footer__contact">
+        <li><a href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a></li>
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li>{company.hours}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <p>© {year} {company.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--slate); color: #d3dfe2; font-size: var(--step--1); }
+  .footer::before {
+    content: '';
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, var(--sky), var(--deep));
+  }
+  .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; padding-block: 3.5rem 2.5rem; }
+  .footer__logo {
+    display: inline-block;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .footer__logo img { height: 54px; width: auto; }
+  .footer h2 { font-size: 1.3rem; color: var(--white); margin-bottom: 0.9rem; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .footer a { color: var(--white); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; color: var(--white); }
+  .footer li span { color: #c8d4d6; }
+  .footer address { font-style: normal; margin-bottom: 1em; }
+  .footer a.u { text-decoration: underline; text-underline-offset: 0.2em; }
+  .footer ul a { display: inline-block; padding-block: 0.3rem; }
+  .footer__contact { gap: 0.1rem !important; }
+  .footer__sub { margin-top: 1rem; color: #c3d1d4; }
+  .social { display: flex !important; flex-wrap: wrap; gap: 0.5rem !important; }
+  .social a { display: inline-block; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 0.3rem 0.8rem; }
+  .social a:hover { background: var(--sky); border-color: var(--sky); text-decoration: none; }
+  .footer__legal { border-top: 1px solid rgba(255,255,255,0.15); padding-block: 1.25rem; }
+  .footer__legal p { margin: 0; }
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .footer__grid { grid-template-columns: 1fr; } }
+</style>
