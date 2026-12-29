@@ -1,0 +1,146 @@
+---
+// Animated trade-lane map. Pure SVG: no libraries, no network requests.
+// Geometry is pre-generated in src/data/map.json (Natural Earth 1:110m land).
+import map from '../data/map.json';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const labelled = ['Delhi', 'Mumbai', 'Chennai', 'New York', 'Frankfurt', 'Dubai', 'Shanghai', 'Rotterdam', 'Mombasa', 'Singapore', 'Hong Kong'];
+// label offsets so names don't collide
+const offset: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
+  Delhi: [-8, -10, 'end'],
+  Mumbai: [-9, 4, 'end'],
+  Chennai: [9, 8, 'start'],
+  Dubai: [-8, -8, 'end'],
+  Rotterdam: [-8, -6, 'end'],
+  Frankfurt: [8, -6, 'start'],
+  'New York': [-8, 4, 'end'],
+  Shanghai: [8, 4, 'start'],
+  'Hong Kong': [8, 6, 'start'],
+  Singapore: [8, 10, 'start'],
+  Mombasa: [-8, 4, 'end'],
+};
+const { width, height, land, places, routes, hubs } = map as {
+  width: number; height: number; land: string; hubs: string[];
+  places: Record<string, [number, number]>;
+  routes: { mode: 'air' | 'sea'; from: string; to: string; d: string; dur: number }[];
+};
+---
+<figure class:list={['map', { 'map--compact': compact }]}>
+  <div class="map__scroll">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-title map-desc" class="map__svg">
+    <title id="map-title">SkyBarge trade lanes</title>
+    <desc id="map-desc">Air routes from Delhi to New York, Frankfurt, Dubai and Shanghai, and sea routes from Mumbai and Chennai to Rotterdam, New York, Jebel Ali, Mombasa, Singapore and Hong Kong.</desc>
+    <defs>
+      <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2.5" cy="2.5" r="1.25" fill="#9fa9aa" />
+      </pattern>
+      <!-- Top-down icons pointing along +x, so rotate="auto" turns them naturally in any direction. -->
+      <g id="plane-icon">
+        <circle r="13" fill="#fff" stroke="#1f72a4" stroke-width="1.5" />
+        <path transform="scale(0.72)" fill="#1f72a4"
+          d="M14 0c0-1.6-1.8-2.3-4-2.3H4.5L-3.5-12.5h-3.4l3.6 10.2h-6.2l-3.2-4.2h-2.6l1.6 6.5-1.6 6.5h2.6l3.2-4.2h6.2l-3.6 10.2h3.4L4.5 2.3H10c2.2 0 4-.7 4-2.3z" />
+      </g>
+      <g id="ship-icon">
+        <circle r="14" fill="#fff" stroke="#3099d3" stroke-width="1.5" />
+        <g transform="scale(0.78)">
+          <path d="M15 0 9.5-5.5H-12.5v11H9.5Z" fill="#32535b" />
+          <rect x="-11" y="-4.3" width="4.2" height="3.8" fill="#3099d3" />
+          <rect x="-6.2" y="-4.3" width="4.2" height="3.8" fill="#f2a33a" />
+          <rect x="-1.4" y="-4.3" width="4.2" height="3.8" fill="#1f72a4" />
+          <rect x="3.4" y="-4.3" width="3.6" height="3.8" fill="#d9534f" />
+          <rect x="-11" y="0.5" width="4.2" height="3.8" fill="#1f72a4" />
+          <rect x="-6.2" y="0.5" width="4.2" height="3.8" fill="#3099d3" />
+          <rect x="-1.4" y="0.5" width="4.2" height="3.8" fill="#9fa9aa" />
+          <rect x="3.4" y="0.5" width="3.6" height="3.8" fill="#f2a33a" />
+        </g>
+      </g>
+    </defs>
+
+    <path d={land} fill="url(#dots)" opacity="0.75" />
+
+    {routes.map((r, i) => (
+      <path id={`route-${i}`} d={r.d} class:list={['route', `route--${r.mode}`]} />
+    ))}
+
+    {routes.map((r, i) => {
+      const begin = `-${((i * 2.9) % r.dur).toFixed(1)}s`;
+      return (
+        <use href={r.mode === 'air' ? '#plane-icon' : '#ship-icon'} class="mover" opacity="0">
+          <animateMotion dur={`${r.dur}s`} begin={begin} repeatCount="indefinite" rotate="auto" calcMode="paced">
+            <mpath href={`#route-${i}`} />
+          </animateMotion>
+          {/* fade in after leaving port and out before arriving, so the loop restart is never seen */}
+          <animate attributeName="opacity" dur={`${r.dur}s`} begin={begin} repeatCount="indefinite"
+            values="0;1;1;0" keyTimes="0;0.07;0.93;1" />
+        </use>
+      );
+    })}
+
+    {labelled.map((name) => {
+      const [x, y] = places[name];
+      const hub = hubs.includes(name);
+      const [dx, dy, anchor] = offset[name] ?? [8, 4, 'start'];
+      return (
+        <g class:list={['place', { 'place--hub': hub }]}>
+          {hub && <circle cx={x} cy={y} r="9" class="pulse" />}
+          <circle cx={x} cy={y} r={hub ? 4.5 : 3} />
+          <text x={x + dx} y={y + dy} text-anchor={anchor}>{name}</text>
+        </g>
+      );
+    })}
+  </svg>
+  </div>
+  <figcaption class="map__legend">
+    <span><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#1f72a4" stroke-width="2" /></svg> Air routes</span>
+    <span><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#3099d3" stroke-width="2" stroke-dasharray="4 3" /></svg> Sea routes</span>
+    <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#1f72a4" /></svg> SkyBarge offices</span>
+  </figcaption>
+</figure>
+
+<script>
+  // Respect "reduce motion": freeze the moving icons (routes stay visible).
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () =>
+    document.querySelectorAll<SVGSVGElement>('.map__svg').forEach((svg) => {
+      if (mq.matches) { svg.pauseAnimations(); svg.setCurrentTime(0); svg.classList.add('is-still'); }
+      else { svg.unpauseAnimations(); svg.classList.remove('is-still'); }
+    });
+  apply();
+  mq.addEventListener('change', apply);
+  // On phones the map scrolls sideways: start with India in view.
+  document.querySelectorAll<HTMLElement>('.map__scroll').forEach((box) => {
+    if (box.scrollWidth > box.clientWidth) box.scrollLeft = box.scrollWidth * 0.66 - box.clientWidth / 2;
+  });
+</script>
+
+<style>
+  .map { margin: 0; }
+  .map__svg { width: 100%; height: auto; display: block; overflow: hidden; }
+  .route { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+  .route--air { stroke: #1f72a4; opacity: 0.7; }
+  .route--sea { stroke: #3099d3; stroke-dasharray: 5 4; opacity: 0.9; }
+  .mover { filter: drop-shadow(0 2px 3px rgba(13, 45, 68, 0.3)); }
+  .is-still .mover { display: none; }
+  .place circle { fill: #3099d3; stroke: #fff; stroke-width: 1.5; }
+  .place--hub circle { fill: #1f72a4; }
+  .place text {
+    font: 600 11px var(--font-body);
+    fill: #32535b;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+  .place--hub text { fill: #1f72a4; font-weight: 700; font-size: 12px; }
+  .pulse { fill: #3099d3 !important; stroke: none !important; opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(0.5); opacity: 0.5; } to { transform: scale(2); opacity: 0; } }
+  .map__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: var(--step--1); color: var(--slate); margin-top: 1rem; }
+  .map__legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  /* On phones the map keeps a readable size and scrolls sideways. */
+  @media (max-width: 700px) {
+    .map__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .map__svg { min-width: 720px; }
+  }
+</style>
