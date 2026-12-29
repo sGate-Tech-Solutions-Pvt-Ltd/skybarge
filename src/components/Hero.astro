@@ -1,0 +1,170 @@
+---
+import { Image, getImage } from 'astro:assets';
+import heroDesktop from '../assets/stock/hero-desktop.webp';
+import heroMobile from '../assets/stock/hero-mobile.webp';
+import type { ImageMetadata } from 'astro';
+import { logo } from '../data/logos';
+import { company, logisticsServices, stats } from '../data/site';
+
+// Art direction: phones get the portrait image, tablets and desktops the wide image.
+// Widths never exceed the source files (1672 px wide desktop, 429 px wide mobile).
+const widths = [960, 1280, 1672];
+const mobileWidths = [429];
+const toSrcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(ws.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const mobileAvif = await toSrcset(heroMobile, mobileWidths, 'avif', 55);
+const mobileWebp = await toSrcset(heroMobile, mobileWidths, 'webp', 70);
+const wideAvif = await toSrcset(heroDesktop, widths, 'avif', 50);
+const wideWebp = await toSrcset(heroDesktop, widths, 'webp', 65);
+// Split "20+" / "1000s" into prefix, number and suffix for the count-up animation.
+const counters = stats.map((s) => {
+  const m = s.value.match(/^(\D*)(\d+)(\D*)$/);
+  return { ...s, prefix: m?.[1] ?? '', target: m ? Number(m[2]) : null, suffix: m?.[3] ?? '' };
+});
+const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', quality: 70 });
+---
+<section class="hero" aria-labelledby="hero-title">
+  <picture>
+    <source media="(max-width: 760px)" type="image/avif" srcset={mobileAvif} sizes="100vw" />
+    <source media="(max-width: 760px)" type="image/webp" srcset={mobileWebp} sizes="100vw" />
+    <source type="image/avif" srcset={wideAvif} sizes="100vw" />
+    <source type="image/webp" srcset={wideWebp} sizes="100vw" />
+    <img src={fallback.src} alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" class="hero__bg" />
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap hero__body">
+    <p class="hero__kicker">International freight forwarding since {company.founded}</p>
+    <h1 id="hero-title">Large enough to handle, small enough to care.</h1>
+    <p class="hero__lede">Air, sea and land freight, customs clearance and warehousing, managed end to end by one team from 10 cities across India.</p>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#quote">Get a quote</a>
+      <a class="btn btn--outline-light" href="/all-services/">Explore services</a>
+    </div>
+  </div>
+
+  <div class="wrap hero__stats-wrap">
+    <ul class="stats" aria-label="SkyBarge in numbers">
+      {counters.map((s) => (
+        <li>
+          <strong>
+            {/* Final value stays in the HTML for search engines, screen readers and no-JS visitors. */}
+            <span class="visually-hidden">{s.value}</span>
+            <span aria-hidden="true" class="counter" data-target={s.target} data-prefix={s.prefix} data-suffix={s.suffix}>{s.value}</span>
+          </strong>
+          <span>{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="modes" aria-label="Logistics services">
+  <div class="wrap">
+    <ul>
+      {logisticsServices.map((s) => (
+        <li><Image src={logo('icons', s.icon)} alt="" width={40} height={40} densities={[1, 2]} /><span>{s.title}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Count-up animation for the stats bar: runs once, when the bar scrolls into view.
+  const counters = document.querySelectorAll<HTMLElement>('.counter[data-target]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (counters.length && !reduce && 'IntersectionObserver' in window) {
+    const render = (el: HTMLElement, n: number) => { el.textContent = `${el.dataset.prefix ?? ''}${n}${el.dataset.suffix ?? ''}`; };
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.target);
+      const duration = 1800;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);          // ease-out: fast start, gentle finish
+        render(el, Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        run(e.target as HTMLElement);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach((el) => { render(el, 0); io.observe(el); });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: var(--white);
+    background: #0f3550;
+    min-height: min(44rem, 92vh);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+  }
+  .hero :global(.hero__bg) {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover; object-position: 70% center;
+  }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(13, 45, 68, 0.92) 0%, rgba(13, 45, 68, 0.82) 32%, rgba(13, 45, 68, 0.5) 52%, rgba(13, 45, 68, 0.08) 70%, rgba(13, 45, 68, 0) 80%),
+      linear-gradient(0deg, rgba(13, 45, 68, 0.55) 0%, rgba(13, 45, 68, 0) 30%);
+  }
+  .hero__body { align-self: center; padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero__kicker {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: #eaf5fc; margin-bottom: 1.1rem;
+  }
+  .hero__kicker::before {
+    content: ''; width: 0.75em; height: 0.95em; background: var(--sky);
+    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    max-width: 13ch;
+    margin-bottom: 1.25rem;
+  }
+  .hero__lede { font-size: var(--fs-lede); line-height: 1.55; font-weight: var(--fw-medium); color: #e2eff7; max-width: 36rem; }
+  .hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  .hero__stats-wrap { position: relative; }
+  .stats {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--white); color: var(--slate);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .stats li { padding: 1.5rem 1.75rem; display: grid; gap: 0.15rem; }
+  .stats li + li { border-left: 1px solid var(--line); }
+  .stats strong { font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--deep); font-variant-numeric: tabular-nums; }
+  .stats strong > span { display: inline; }
+  .stats li > span { color: var(--muted); font-size: var(--step--1); }
+
+  .modes { border-bottom: 1px solid var(--line); }
+  .modes ul { list-style: none; margin: 0; padding: 1.4rem 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; }
+  .modes li { display: grid; justify-items: center; text-align: center; gap: 0.5rem; font-weight: var(--fw-semibold); font-size: var(--fs-small); color: var(--slate); line-height: var(--lh-tight); }
+  .modes :global(img) { width: 40px; height: 40px; }
+
+  @media (max-width: 960px) {
+    .modes ul { grid-template-columns: repeat(4, 1fr); row-gap: 1.25rem; }
+  }
+  @media (max-width: 760px) {
+    .hero__shade { background: linear-gradient(180deg, rgba(13, 45, 68, 0.6) 0%, rgba(13, 45, 68, 0.78) 45%, rgba(13, 45, 68, 0.7) 75%, rgba(13, 45, 68, 0.5) 100%); }
+    .hero :global(.hero__bg) { object-position: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats li:nth-child(3) { border-left: 0; }
+    .stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .stats li { padding: 1.1rem 1.1rem; }
+  }
+</style>
