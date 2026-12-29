@@ -1,0 +1,278 @@
+// All site content lives here, so text changes never require touching layout code.
+// Source: SkyBarge company presentation (SBF PPT, 2026) and the brand sheet.
+
+export const company = {
+  name: 'Sky-Barge Freight Pvt Ltd',
+  brand: 'SkyBarge',
+  tagline: 'We buy problems and sell solutions',
+  promise: 'Large enough to handle, small enough to care.',
+  founded: 2004,
+  foundedDate: '18 January 2004',
+  founders: ['Nishchal Bahl', 'Mayank Gupta'],
+  email: 'india@skybarge.in',
+  hours: 'Mon to Sat, 9:30 AM to 6:30 PM',
+  phoneDisplay: '+91-11-43158900',
+  phoneHref: '+911143158900',
+  address: ['2nd Floor, 06 Club Drive Road', 'Ghitorni, New Delhi 110030', 'India'],
+  social: [
+    { label: 'Facebook', href: 'https://www.facebook.com/skybargefreightindia' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/sky-barge-freight-pvt-ltd---india/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/skybarge/' },
+    // Add X here when the account link is available:
+    // { label: 'X', href: 'https://x.com/...' },
+  ],
+};
+
+export const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', href: '/about-us/' },
+  { label: 'Services', href: '/all-services/' },
+  { label: 'Global network', href: '/global-network/' },
+  { label: 'News & events', href: '/news-events/' },
+  { label: 'Contact us', href: '/contact-us/' },
+];
+
+export const stats = [
+  { value: '20+', label: 'Years of experience' },
+  { value: '10', label: 'Cities across India' },
+  { value: '5', label: 'Global forwarder networks' },
+  { value: '1000s', label: 'Happy clients' },
+];
+
+// Slide 3: logistics services, with the PPT's own icons.
+export const logisticsServices = [
+  { title: 'Air freight', icon: 'air' },
+  { title: 'Sea freight', icon: 'sea' },
+  { title: 'Land freight', icon: 'land' },
+  { title: 'Project cargo', icon: 'project' },
+  { title: 'Warehousing', icon: 'warehousing' },
+  { title: 'Consolidation & distribution', icon: 'consolidation' },
+  { title: 'Customs clearance', icon: 'customs' },
+  { title: 'Door to door', icon: 'door' },
+];
+
+export const services = [
+  {
+    slug: 'international-freight-forwarding',
+    title: 'International Freight Forwarding',
+    short: 'Freight forwarding',
+    seoTitle: 'International Freight Forwarding from India | SkyBarge',
+    seoDescription: 'Air and sea freight forwarding from India: exports, imports, charters, cross-country shipments, consolidation and time-critical cargo. Get a quote from SkyBarge.',
+    summary: 'Air and sea exports and imports, charters, cross-country shipments and project logistics.',
+    photo: 'oceanShip',
+    icon: 'sea',
+    items: [
+      'Project logistics',
+      'Charter arrangements',
+      'Third-country / cross-country shipments',
+      'Door deliveries and pick-ups',
+      'Air and sea exports and imports',
+      'Shipment consolidation services at origin',
+      'Inland domestic transportation of all kinds',
+      'Time-critical shipments and holiday clearances in customs',
+    ],
+  },
+  {
+    slug: 'warehousing-distribution',
+    title: 'Warehousing & Distribution',
+    short: 'Warehousing',
+    seoTitle: 'Warehousing & Distribution Services in India | SkyBarge',
+    seoDescription: 'Warehousing, indent deliveries, route surveys and heavy-lift and over-dimensional cargo transport across India. Talk to SkyBarge Freight about your storage needs.',
+    summary: 'Warehousing, indent deliveries and the movement of heavy-lift and over-dimensional cargo.',
+    photo: 'warehouse',
+    icon: 'warehousing',
+    items: [
+      'Warehousing',
+      'Route surveys',
+      'Indent deliveries',
+      'Deployment of heavy-lift cranes',
+      'Transportation of heavy-lift and over-dimensional cargo',
+    ],
+  },
+  {
+    slug: 'custom-clearance',
+    title: 'Customs Clearance',
+    short: 'Customs clearance',
+    seoTitle: 'Customs Clearance Services in India | SkyBarge Freight',
+    seoDescription: 'Customs clearance for FTA, EOU, SEZ, ATA Carnet, project imports, second-hand capital goods, Advance Licence and EPCG shipments, from offices in Delhi, Mumbai and Chennai.',
+    summary: 'Clearance under FTA, EOU, SEZ and licence schemes, plus classification consultancy.',
+    photo: 'customs',
+    icon: 'customs',
+    items: [
+      'Clearance under FTA',
+      '100% EOU, SEZ, STPI etc.',
+      'Second-hand capital goods',
+      'ATA Carnet and exhibition goods',
+      'SVB assessments for joint ventures',
+      'In-bond / ex-bond and high-sea sales',
+      'Project imports registration and clearance',
+      'Consultancy on customs classification and government schemes',
+      'Exports, imports, re-exports and re-imports, including Advance Licence and EPCG shipments',
+    ],
+  },
+  {
+    slug: 'additional-services',
+    title: 'Additional Services',
+    short: 'Additional services',
+    seoTitle: 'Certificate of Origin & Fumigation Services | SkyBarge',
+    seoDescription: 'Certificate of origin, phytosanitary certificates, palletisation, fumigation and chartered engineer certificates for Indian exporters and importers. Ask SkyBarge.',
+    summary: 'Certificates of origin, phytosanitary services, palletisation and fumigation.',
+    photo: 'forklift',
+    icon: 'door',
+    items: [
+      'Certificate of origin',
+      'Phytosanitary services',
+      'Palletisation and fumigation',
+      'Chartered engineer certificate',
+      'Other services in the scope of exports and imports',
+    ],
+  },
+] as const;
+
+// Simple process graphic (home page).
+export const process = [
+  { title: 'Enquiry', text: 'Share your cargo, route and timeline.' },
+  { title: 'Quote', text: 'A clear rate with the right mode and route.' },
+  { title: 'Booking & documents', text: 'Space booked, paperwork prepared.' },
+  { title: 'Customs', text: 'Clearance at origin and destination.' },
+  { title: 'Transit', text: 'Tracked by air, sea or road.' },
+  { title: 'Delivery', text: 'Handed over at the door, on time.' },
+];
+
+// Slide 8: product portfolio. `icon` keys map to src/components/icons.ts.
+export const specializations = [
+  { title: 'Apparel, garments & made-ups', icon: 'shirt' },
+  { title: 'Bio-medical equipment', icon: 'medical' },
+  { title: 'Carpets', note: 'Privileged agents for the industry', icon: 'carpet' },
+  { title: 'Handicrafts & furniture', note: 'Stone, glass, metal and more', icon: 'vase' },
+  { title: 'Automobiles & parts', note: 'Harnesses and accessories', icon: 'car' },
+  { title: 'Heavy machinery & ODC', note: 'Tools for all types of industry', icon: 'machine' },
+  { title: 'Food products', icon: 'food' },
+  { title: 'Pharmaceuticals', icon: 'pill' },
+  { title: 'Dangerous goods', icon: 'hazard' },
+  { title: 'Exhibition goods', note: 'Specialised in ATA Carnet', icon: 'carnet' },
+  { title: 'Electronic goods', icon: 'chip' },
+];
+
+// Slide 11.
+export const beyondCargo = ['Project imports', 'Heavy lifts and ODCs', 'Vessel chartering and break bulk'];
+
+// Slide 10.
+export const clients = [
+  { name: 'Minda Industries Ltd.', logo: 'uno-minda' },
+  { name: 'Minda Corporation Ltd.', logo: 'spark-minda' },
+  { name: 'Royal Enfield', logo: 'royal-enfield' },
+  { name: 'Ralson', logo: 'ralson' },
+  { name: 'Mahle Anand Filters', logo: 'mahle' },
+  { name: 'Hyva Trucks', logo: 'hyva' },
+  { name: 'Apollo Tyres Ltd.', logo: 'apollo' },
+  { name: 'Avon Cycle', logo: 'avon' },
+  { name: 'Kinetic', logo: 'kinetic' },
+  { name: 'Hindustan Surgical & Medical Devices', logo: 'hmd' },
+  { name: 'Tynor Orthopedics', logo: 'tynor' },
+  { name: 'Nahar Group of Companies', logo: 'nahar' },
+  { name: 'Frozen Music', logo: 'frozen-music' },
+];
+
+// Slide 12.
+export const networks = [
+  { name: 'Lognet Global', detail: 'Member of Lognet, a global forwarders subsidiary of WCA World', logo: 'lognet' },
+  { name: 'WCA Inter Global', detail: 'Member of WCA Inter Global, a subsidiary of WCA World', logo: 'wca-inter-global' },
+  { name: 'The Cooperative Logistics Network', detail: 'Partnering member of the COOP', logo: 'cooperative' },
+  { name: 'TWIG', detail: 'Partnering member of TWIG', logo: 'twig' },
+  { name: 'Geo Cargo Alliance', detail: 'Member of Geo Cargo Alliance', logo: 'geo-cargo-alliance' },
+];
+
+// Slide 9. `logo: null` shows a name tile instead of a logo.
+export const affiliations = [
+  { name: 'IATA', detail: 'IATA accredited agents', logo: 'iata' },
+  { name: 'FIATA', detail: 'Member, Fédération Internationale des Associations de Transitaires et Assimilés', logo: 'fiata' },
+  { name: 'MTO registered NVOCC', detail: 'Reg. No. MTO/DGS/1442/JUL/2027', logo: 'mto' },
+  { name: 'FMC', detail: 'Federal Maritime Commission', logo: null },
+  { name: 'ISO 9001:2015', detail: 'ISO 9001:2015 certified', logo: 'iso' },
+  { name: 'SEPC', detail: 'Services Export Promotion Council', logo: 'sepc' },
+  { name: 'FICCI', detail: 'Member, Federation of Indian Chambers of Commerce & Industry', logo: 'ficci' },
+  { name: 'ACAAI', detail: 'Member, Air Cargo Agents Association of India', logo: 'acaai' },
+];
+
+// Slides 6 and 7. `logo: null` shows the name only (no logo in the PPT).
+export const airlines = [
+  { name: 'Air India', logo: 'air-india' },
+  { name: 'Lufthansa', logo: 'lufthansa' },
+  { name: 'Swiss', logo: 'swiss' },
+  { name: 'Finnair', logo: 'finnair' },
+  { name: 'Gulf Air', logo: 'gulf-air' },
+  { name: 'Malaysia Airlines', logo: 'malaysia' },
+  { name: 'SpiceJet', logo: 'spicejet' },
+  { name: 'China Airlines', logo: 'china-airlines' },
+  { name: 'United Airlines', logo: 'united' },
+  { name: 'LOT Polish Airlines', logo: 'lot' },
+  { name: 'Air Canada', logo: 'air-canada' },
+  { name: 'Vietnam Airlines', logo: 'vietnam' },
+  { name: 'Emirates', logo: null },
+  { name: 'Qatar Airways', logo: 'qatar' },
+  { name: 'Saudia', logo: 'saudia' },
+  { name: 'American Airlines', logo: 'american' },
+  { name: 'Virgin Atlantic', logo: 'virgin-atlantic' },
+];
+
+export const shippingLines = [
+  { name: 'Maersk', logo: 'maersk' },
+  { name: 'Hapag-Lloyd', logo: 'hapag-lloyd' },
+  { name: 'MSC', logo: 'msc' },
+  { name: 'CMA CGM', logo: 'cma-cgm' },
+  { name: 'ANL', logo: 'anl' },
+  { name: 'COSCO Shipping', logo: 'cosco' },
+  { name: 'OOCL', logo: 'oocl' },
+  { name: 'ONE', logo: 'one' },
+];
+
+// Slide 17.
+export const branches = [
+  {
+    city: 'Delhi',
+    role: 'Head office',
+    address: '2nd Floor, 06 Club Drive Road, Ghitorni, New Delhi 110030',
+    phones: [{ display: '+91-11-43158900', href: '+911143158900' }],
+    email: 'india@skybarge.in',
+    map: '06 Club Drive Road, Ghitorni, New Delhi 110030',
+  },
+  {
+    city: 'Mumbai',
+    role: 'Branch',
+    address: '213, 2nd Floor, Shivai Plaza, Gamdevi, Marol, behind Time Square Building, Andheri East, Mumbai 400059',
+    phones: [{ display: '+91 22 4617 1294', href: '+912246171294' }],
+    email: 'india@skybarge.in',
+    map: 'Shivai Plaza, Marol, Andheri East, Mumbai 400059',
+  },
+  {
+    city: 'Chennai',
+    role: 'Branch',
+    address: '2nd Floor, #11 TG Nagar 26th Street, Nanganallur, Chennai 600061',
+    phones: [{ display: '+91 44 4859 3838', href: '+914448593838' }],
+    email: 'india@skybarge.in',
+    map: 'TG Nagar 26th Street, Nanganallur, Chennai 600061',
+  },
+];
+
+export const subOffices = ['Ahmedabad', 'Bangalore', 'Hyderabad', 'Jaipur', 'Kolkata', 'Kochi', 'Ludhiana'];
+
+export const coreValues = [
+  { title: 'Industry expertise', text: 'Two decades of knowledge and leadership in freight logistics, for efficient and reliable service.' },
+  { title: 'Customer-centric approach', text: 'Personalised solutions and round-the-clock support that build lasting relationships.' },
+  { title: 'Global reach', text: 'A vast network and strategic partnerships that deliver logistics solutions worldwide.' },
+];
+
+export const vision = [
+  'Deliver with diligence, serve with integrity',
+  'Build a global network through powerful collaborations',
+  'Embrace a futuristic vision with advanced digital technology',
+  'Deliver seamless, enhanced logistics solutions worldwide',
+  'Foster empowered leaders, not just a workforce',
+];
+
+export const mission =
+  'To provide seamless, efficient logistics services tailored to the specific demands of our clients, and to create long-term partnerships through continual innovation, outstanding customer service and a dedication to sustainability.';
+
+export const freightTypes = ['Air freight', 'Sea freight', 'Road transportation', 'Warehousing', 'Project cargo', 'Customs clearance only'];
+export const incoterms = ['EXW', 'FCA', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP', 'FAS', 'FOB', 'CFR', 'CIF'];

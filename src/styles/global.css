@@ -1,0 +1,177 @@
+/* Fonts unchanged for now (brand fonts Clother / Articulat CF to follow once licensed). */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+
+/* ---------- Brand tokens (SkyBarge brand sheet) ---------- */
+:root {
+  --sky: #3099d3;     /* brand sky blue: accents, chevrons, icons */
+  --deep: #1f72a4;    /* brand deep blue: headings, buttons, blue sections */
+  --slate: #32535b;   /* brand slate: body text, footer */
+  --grey: #9fa9aa;    /* brand grey: logo bar, rules, quiet text on dark */
+  --white: #ffffff;
+
+  /* tints derived from the brand colours */
+  --mist: #eef5f9;    /* light section ground */
+  --line: #d7e2e8;
+  --muted: #546a6f;   /* secondary text (slate lightened, AA on white) */
+  --deep-dark: #17577e;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-body: 'Barlow', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: 1.65rem;
+  --step-3: clamp(1.9rem, 1.4rem + 2vw, 2.7rem);
+  --step-4: clamp(2.4rem, 1.6rem + 3.6vw, 4.3rem);
+
+  --wrap: 76rem;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--slate);
+  background: var(--white);
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  color: var(--deep);
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); font-weight: 600; }
+
+p { margin: 0 0 1em; max-width: 68ch; }
+
+a { color: var(--deep); text-underline-offset: 0.18em; }
+a:hover { color: var(--sky); }
+
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+.section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.section--mist { background: var(--mist); }
+.section--deep { background: var(--deep); color: var(--white); }
+.section--deep h2, .section--deep h3 { color: var(--white); }
+.section--deep a { color: var(--white); }
+
+/* Section heading: the logo's chevron as a marker */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 0.6rem;
+}
+.kicker::before {
+  content: '';
+  width: 0.7em; height: 0.9em;
+  background: var(--sky);
+  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+}
+.section--deep .kicker { color: #eaf5fc; }
+.section--deep .kicker::before { background: #bfe3f6; }
+
+.head { margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
+.head h2 { margin-bottom: 0.4rem; }
+.head p { margin: 0; }
+
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+.section--deep .lede { color: #eaf5fc; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--deep);
+  background: var(--deep);
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--deep-dark); border-color: var(--deep-dark); color: var(--white); }
+.btn--ghost { background: transparent; color: var(--deep); }
+.btn--ghost:hover { background: var(--deep); color: var(--white); border-color: var(--deep); }
+.btn--light { background: var(--white); border-color: var(--white); color: var(--deep); }
+.btn--light:hover { background: #dff0fa; border-color: #dff0fa; color: var(--deep); }
+.btn--outline-light { background: transparent; border-color: rgba(255,255,255,0.8); color: var(--white); }
+.btn--outline-light:hover { background: var(--white); color: var(--deep); border-color: var(--white); }
+
+/* ---------- Logo tiles (clients, partners, carriers) ---------- */
+.logo-tile {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  min-height: 6.5rem;
+}
+.logo-tile img { max-height: 64px; max-width: 100%; width: auto; object-fit: contain; }
+.logo-tile .logo-name { font: 700 1.25rem/1.1 var(--font-display); color: var(--deep); text-align: center; }
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 600; font-size: var(--step--1); }
+.field input, .field select, .field textarea {
+  font: inherit;
+  color: var(--slate);
+  background: var(--white);
+  border: 1px solid #a9b9c0;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+}
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--deep);
+  box-shadow: 0 0 0 3px rgba(48, 153, 211, 0.35);
+}
+.form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.form-grid .span-all { grid-column: 1 / -1; }
+.form-status { margin: 0.75rem 0 0; font-weight: 500; min-height: 1.6em; }
+.form-status[data-state='error'] { color: #a4262c; }
+.form-status[data-state='ok'] { color: #1d6b3a; }
+.hp { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

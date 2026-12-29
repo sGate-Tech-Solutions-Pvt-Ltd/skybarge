@@ -1,0 +1,124 @@
+---
+import { Image, getImage } from 'astro:assets';
+import heroMobile from '../assets/stock/hero-port-mobile.jpg';
+import { stock } from '../data/stock';
+import type { ImageMetadata } from 'astro';
+import { logo } from '../data/logos';
+import { company, logisticsServices, stats } from '../data/site';
+
+// Art direction: phones get a portrait crop (much smaller file), wider screens the full photo.
+const widths = [960, 1440, 1920];
+const mobileWidths = [480, 640, 820];
+const toSrcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(ws.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
+const mobileAvif = await toSrcset(heroMobile, mobileWidths, 'avif', 40);
+const mobileWebp = await toSrcset(heroMobile, mobileWidths, 'webp', 45);
+const wideAvif = await toSrcset(stock.heroPort, widths, 'avif', 45);
+const wideWebp = await toSrcset(stock.heroPort, widths, 'webp', 50);
+const fallback = await getImage({ src: stock.heroPort, width: 1440, format: 'jpg', quality: 60 });
+---
+<section class="hero" aria-labelledby="hero-title">
+  <picture>
+    <source media="(max-width: 760px)" type="image/avif" srcset={mobileAvif} sizes="100vw" />
+    <source media="(max-width: 760px)" type="image/webp" srcset={mobileWebp} sizes="100vw" />
+    <source type="image/avif" srcset={wideAvif} sizes="100vw" />
+    <source type="image/webp" srcset={wideWebp} sizes="100vw" />
+    <img src={fallback.src} alt="" width="2400" height="1350" loading="eager" fetchpriority="high" decoding="async" class="hero__bg" />
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap hero__body">
+    <p class="hero__kicker">International freight forwarding since {company.founded}</p>
+    <h1 id="hero-title">Large enough to handle, small enough to care.</h1>
+    <p class="hero__lede">Air, sea and land freight, customs clearance and warehousing, managed end to end by one team from 10 cities across India.</p>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#quote">Get a quote</a>
+      <a class="btn btn--outline-light" href="/all-services/">Explore services</a>
+    </div>
+  </div>
+
+  <div class="wrap hero__stats-wrap">
+    <ul class="stats" aria-label="SkyBarge in numbers">
+      {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="modes" aria-label="Logistics services">
+  <div class="wrap">
+    <ul>
+      {logisticsServices.map((s) => (
+        <li><Image src={logo('icons', s.icon)} alt="" width={40} height={40} densities={[1, 2]} /><span>{s.title}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: var(--white);
+    background: #0f3550;
+    min-height: min(44rem, 92vh);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+  }
+  .hero :global(.hero__bg) {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(13, 45, 68, 0.94) 0%, rgba(17, 66, 98, 0.82) 42%, rgba(31, 114, 164, 0.25) 100%),
+      linear-gradient(0deg, rgba(13, 45, 68, 0.7) 0%, rgba(13, 45, 68, 0) 40%);
+  }
+  .hero__body { align-self: center; padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero__kicker {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-weight: 600; letter-spacing: 0.02em; color: #eaf5fc; margin-bottom: 1.1rem;
+  }
+  .hero__kicker::before {
+    content: ''; width: 0.75em; height: 0.95em; background: var(--sky);
+    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: clamp(2.8rem, 1.4rem + 5.2vw, 5.6rem);
+    line-height: 0.96;
+    max-width: 13ch;
+    margin-bottom: 1.25rem;
+  }
+  .hero__lede { font-size: var(--step-1); line-height: 1.5; color: #e2eff7; max-width: 36rem; }
+  .hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  .hero__stats-wrap { position: relative; }
+  .stats {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--white); color: var(--slate);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .stats li { padding: 1.5rem 1.75rem; display: grid; gap: 0.15rem; }
+  .stats li + li { border-left: 1px solid var(--line); }
+  .stats strong { font: 700 clamp(2rem, 1.5rem + 1.6vw, 2.9rem)/1 var(--font-display); color: var(--deep); }
+  .stats span { color: var(--muted); font-size: var(--step--1); }
+
+  .modes { border-bottom: 1px solid var(--line); }
+  .modes ul { list-style: none; margin: 0; padding: 1.4rem 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; }
+  .modes li { display: grid; justify-items: center; text-align: center; gap: 0.5rem; font-weight: 600; font-size: 0.92rem; color: var(--slate); line-height: 1.25; }
+  .modes :global(img) { width: 40px; height: 40px; }
+
+  @media (max-width: 960px) {
+    .modes ul { grid-template-columns: repeat(4, 1fr); row-gap: 1.25rem; }
+  }
+  @media (max-width: 760px) {
+    .hero__shade { background: linear-gradient(180deg, rgba(13, 45, 68, 0.75) 0%, rgba(13, 45, 68, 0.92) 100%); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats li:nth-child(3) { border-left: 0; }
+    .stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .stats li { padding: 1.1rem 1.1rem; }
+  }
+</style>
