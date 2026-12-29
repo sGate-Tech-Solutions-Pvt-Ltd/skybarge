@@ -1,6 +1,6 @@
 // Free stock photography (Pexels licence: free for commercial use, no attribution required).
 // Sources are recorded in src/assets/stock/CREDITS.md.
-import heroPort from '../assets/stock/hero-port.jpg';
+import heroPort from '../assets/stock/skybarge-desktop.webp';
 import airCargo from '../assets/stock/air-cargo.jpg';
 import oceanShip from '../assets/stock/ocean-ship.jpg';
 import warehouse from '../assets/stock/warehouse.jpg';
