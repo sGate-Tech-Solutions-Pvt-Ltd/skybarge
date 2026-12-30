@@ -174,25 +174,25 @@ export const clients = [
   { name: 'Frozen Music', logo: 'frozen-music' },
 ];
 
-// Slide 12.
+// Slide 12. `color` is the main colour of the logo, used for the tile hover.
 export const networks = [
-  { name: 'Lognet Global', detail: 'Member of Lognet, a global forwarders subsidiary of WCA World', logo: 'lognet' },
-  { name: 'WCA Inter Global', detail: 'Member of WCA Inter Global, a subsidiary of WCA World', logo: 'wca-inter-global' },
-  { name: 'The Cooperative Logistics Network', detail: 'Partnering member of the COOP', logo: 'cooperative' },
-  { name: 'TWIG', detail: 'Partnering member of TWIG', logo: 'twig' },
-  { name: 'Geo Cargo Alliance', detail: 'Member of Geo Cargo Alliance', logo: 'geo-cargo-alliance' },
+  { name: 'Lognet Global', detail: 'Member of Lognet, a global forwarders subsidiary of WCA World', logo: 'LognetGlobal', color: '#f69821' },
+  { name: 'WCA Inter Global', detail: 'Member of WCA Inter Global, a subsidiary of WCA World', logo: 'WCAInterGlobal', color: '#c127b8' },
+  { name: 'The Cooperative Logistics Network', detail: 'Partnering member of the COOP', logo: 'TheCooperativeLogisticsNetwork', color: '#428ec8' },
+  { name: 'TWIG', detail: 'Partnering member of TWIG', logo: 'twing', color: '#a9d01a' },
+  { name: 'Geo Cargo Alliance', detail: 'Member of Geo Cargo Alliance', logo: 'GeoCargoAlliance', color: '#d92810' },
 ];
 
 // Slide 9. `logo: null` shows a name tile instead of a logo.
 export const affiliations = [
-  { name: 'IATA', detail: 'IATA accredited agents', logo: 'iata' },
-  { name: 'FIATA', detail: 'Member, Fédération Internationale des Associations de Transitaires et Assimilés', logo: 'fiata' },
-  { name: 'MTO registered NVOCC', detail: 'Reg. No. MTO/DGS/1442/JUL/2027', logo: 'mto' },
+  { name: 'IATA', detail: 'IATA accredited agents', logo: 'iata', color: '#0e4771' },
+  { name: 'FIATA', detail: 'Member, Fédération Internationale des Associations de Transitaires et Assimilés', logo: 'fiata', color: '#0878aa' },
+  { name: 'MTO registered NVOCC', detail: 'Reg. No. MTO/DGS/1442/JUL/2027', logo: 'mto', color: '#102d71' },
   { name: 'FMC', detail: 'Federal Maritime Commission', logo: null },
-  { name: 'ISO 9001:2015', detail: 'ISO 9001:2015 certified', logo: 'iso' },
-  { name: 'SEPC', detail: 'Services Export Promotion Council', logo: 'sepc' },
-  { name: 'FICCI', detail: 'Member, Federation of Indian Chambers of Commerce & Industry', logo: 'ficci' },
-  { name: 'ACAAI', detail: 'Member, Air Cargo Agents Association of India', logo: 'acaai' },
+  { name: 'ISO 9001:2015', detail: 'ISO 9001:2015 certified', logo: 'iso', color: '#123455' },
+  { name: 'SEPC', detail: 'Services Export Promotion Council', logo: 'sepc', color: '#0c3b75' },
+  { name: 'FICCI', detail: 'Member, Federation of Indian Chambers of Commerce & Industry', logo: 'ficci', color: '#028b3a' },
+  { name: 'ACAAI', detail: 'Member, Air Cargo Agents Association of India', logo: 'acaai', color: '#08bbee' },
 ];
 
 // Slides 6 and 7. `logo: null` shows the name only (no logo in the PPT).

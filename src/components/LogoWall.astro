@@ -2,13 +2,13 @@
 import { Image } from 'astro:assets';
 import { logo } from '../data/logos';
 // Grid of logos in full colour, optionally with the name and a short line under each.
-interface Item { name: string; logo: string | null; detail?: string }
+interface Item { name: string; logo: string | null; detail?: string; color?: string }
 interface Props { items: Item[]; folder: string; captions?: boolean; min?: string; centered?: boolean }
 const { items, folder, captions = false, min = '10rem', centered = false } = Astro.props;
 ---
 <ul class:list={['wall', { 'wall--captions': captions, 'wall--centered': centered }]} style={`--min:${min}`}>
   {items.map((it) => (
-    <li>
+    <li style={it.color ? `--logo-color:${it.color}` : undefined}>
       <div class="logo-tile">
         {it.logo
           ? <Image src={logo(folder, it.logo)} alt={captions ? '' : it.name} loading="lazy" format="webp" quality={90} />
@@ -33,4 +33,7 @@ const { items, folder, captions = false, min = '10rem', centered = false } = Ast
   .wall__cap { margin-top: 0.7rem; display: grid; gap: 0.15rem; line-height: var(--lh-tight); }
   .wall__cap strong { color: var(--deep); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
   .wall__cap span { color: var(--muted); font-size: var(--fs-small); }
+
+
+  
 </style>

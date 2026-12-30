@@ -2,10 +2,12 @@
 // add width/height (no layout shift) and give them long-cache file names.
 import type { ImageMetadata } from 'astro';
 
-const files = import.meta.glob<ImageMetadata>('../assets/logos/**/*.png', { eager: true, import: 'default' });
+const files = import.meta.glob<ImageMetadata>('../assets/logos/**/*.{webp,png}', { eager: true, import: 'default' });
 
+// Name without extension: a .webp file is used first, then .png.
 export function logo(folder: string, name: string): ImageMetadata {
-  const img = files[`../assets/logos/${folder}/${name}.png`];
-  if (!img) throw new Error(`Missing logo: src/assets/logos/${folder}/${name}.png`);
+  const base = `../assets/logos/${folder}/${name}`;
+  const img = files[`${base}.webp`] ?? files[`${base}.png`];
+  if (!img) throw new Error(`Missing logo: src/assets/logos/${folder}/${name}.webp (or .png)`);
   return img;
 }

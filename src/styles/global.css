@@ -202,7 +202,8 @@ a:hover { color: var(--sky); }
   padding: 1rem;
   min-height: 6.5rem;
 }
-.logo-tile img { max-height: 64px; max-width: 100%; width: auto; object-fit: contain; }
+/* multiply: white baked into a logo file takes on the tile colour behind it */
+.logo-tile img { max-height: 64px; max-width: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
 .logo-tile .logo-name { font: var(--fw-bold) 1.125rem/1.2 var(--font-display); color: var(--deep); text-align: center; }
 
 /* ---------- Forms ---------- */
@@ -235,3 +236,14 @@ a:hover { color: var(--sky); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+
+
+.wall.wall--captions li:hover .logo-tile {
+	background: color-mix(in srgb, var(--logo-color, var(--sky)) 7%, white) !important;
+	border-color: color-mix(in srgb, var(--logo-color, var(--sky)) 40%, white) !important;
+}
+
+
+
+

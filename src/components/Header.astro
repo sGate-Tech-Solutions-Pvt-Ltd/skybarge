@@ -27,7 +27,7 @@ const isActive = (href: string) =>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul class="sub">
-              {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}
+              {services.map((s) => <li><a href={`/services/${s.slug}/`} aria-current={isActive(`/services/${s.slug}/`) ? 'page' : undefined}>{s.title}</a></li>)}
             </ul>
           </li>
         ) : (
@@ -107,6 +107,7 @@ const isActive = (href: string) =>
   .has-sub:hover .sub, .has-sub:focus-within .sub, .has-sub.is-open .sub { visibility: visible; opacity: 1; }
   .sub a { display: block; padding: 0.55rem 1rem; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; }
   .sub a:hover { background: var(--mist); color: var(--deep); }
+  .sub a[aria-current='page'] { background: var(--mist); color: var(--deep); box-shadow: inset 3px 0 0 var(--sky); }
 
   .menu-btn {
     display: none;
