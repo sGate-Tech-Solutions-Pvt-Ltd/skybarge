@@ -30,7 +30,7 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="wrap hero__body">
-    <p class="hero__kicker">International freight forwarding since {company.founded}</p>
+    <p class="hero__kicker">International freight forwarding <span>since {company.founded}</span></p>
     <h1 id="hero-title">Large enough to handle, small enough to care.</h1>
     <p class="hero__lede">Air, sea and land freight, customs clearance and warehousing, managed end to end by one team from 10 cities across India.</p>
     <div class="hero__actions">
@@ -84,12 +84,13 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
   }
   .hero__body { align-self: center; padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 6vw, 4rem); }
   .hero__kicker {
-    display: inline-flex; align-items: center; gap: 0.55rem;
+    display: block;
     font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: #eaf5fc; margin-bottom: 1.1rem;
   }
-  .hero__kicker::before {
-    content: ''; width: 0.75em; height: 0.95em; background: var(--sky);
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  .hero__kicker span { white-space: nowrap; } /* keeps the arrow next to the year */
+  .hero__kicker span::after {
+    content: ''; display: inline-block; vertical-align: -0.12em; margin-left: 0.55rem; width: 0.75em; height: 0.95em; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
   .hero h1 {
     color: var(--white);

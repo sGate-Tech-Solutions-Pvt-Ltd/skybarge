@@ -89,8 +89,8 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
   .card__items li { position: relative; padding: 0.4rem 0 0.4rem 1.2rem; border-bottom: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.45; }
   .card__items li::before {
     content: ''; position: absolute; left: 0; top: 0.72rem;
-    width: 0.5rem; height: 0.62rem; background: var(--sky);
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+    width: 0.5rem; height: 0.62rem; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
   .card__link { display: inline-block; margin-top: 0.9rem; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
 

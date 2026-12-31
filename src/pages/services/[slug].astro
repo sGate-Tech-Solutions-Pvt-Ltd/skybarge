@@ -71,8 +71,8 @@ const { service } = Astro.props;
   }
   .items li::before {
     content: ''; position: absolute; left: 1rem; top: 1.25rem;
-    width: 0.6rem; height: 0.75rem; background: var(--sky);
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+    width: 0.6rem; height: 0.75rem; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
   aside :global(.detail__photo) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius) * 2); margin-bottom: 2rem; }
   .aside-title { margin-bottom: 0.6rem; }

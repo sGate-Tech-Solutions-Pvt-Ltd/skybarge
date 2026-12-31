@@ -322,8 +322,8 @@ const whyPoints = [
     display: flex; align-items: center; gap: 0.75rem;
   }
   .beyond li::before {
-    content: ''; width: 0.7rem; height: 0.9rem; background: var(--sky); flex: none;
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+    content: ''; width: 0.7rem; height: 0.9rem; background: var(--arrow-blue); flex: none;
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
 
   /* Network */
@@ -344,8 +344,8 @@ const whyPoints = [
   .quote__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .quote__points { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 0.8rem; }
   .quote__points li { position: relative; padding-left: 1.5rem; font-weight: var(--fw-medium); }
-  .quote__points li::before { content: ''; position: absolute; left: 0; top: 0.4rem; width: 0.6rem; height: 0.75rem; background: var(--sky);
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); }
+  .quote__points li::before { content: ''; position: absolute; left: 0; top: 0.4rem; width: 0.6rem; height: 0.75rem; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
   .quote__call { display: grid; gap: 0.2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--mist); }
   .quote__call span { font-size: var(--step--1); color: var(--muted); }
   .quote__call a { font: var(--fw-bold) var(--fs-h3)/var(--lh-h3) var(--font-display); text-decoration: none; }

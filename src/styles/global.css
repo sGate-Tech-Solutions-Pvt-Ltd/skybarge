@@ -34,6 +34,9 @@
   --slate: #32535b;   /* brand slate: body text, footer */
   --grey: #9fa9aa;    /* brand grey: logo bar, rules, quiet text on dark */
   --white: #ffffff;
+  --arrow-blue: #25a3d8;  /* favicon arrow blue */
+  /* Favicon arrow shape. Use as a mask; the element's background sets the colour. */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 18 137 156'%3E%3Cpath d='M53.7 20.7 156.2 81.4A17 17 0 0 1 156.2 110.6L53.7 171.3A17 17 0 0 1 35.5 142.6L103.5 96 35.5 49.4A17 17 0 0 1 53.7 20.7Z'/%3E%3C/svg%3E");
 
   /* tints derived from the brand colours */
   --mist: #eef5f9;    /* light section ground */
@@ -145,8 +148,8 @@ a:hover { color: var(--sky); }
 .kicker::before {
   content: '';
   width: 0.7em; height: 0.9em;
-  background: var(--sky);
-  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  background: var(--arrow-blue);
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
 }
 .section--deep .kicker { color: #eaf5fc; }
 .section--deep .kicker::before { background: #bfe3f6; }

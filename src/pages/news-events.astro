@@ -111,8 +111,8 @@ const meetings = [
   .lead :global(.lead__photo) { width: 100%; height: auto; border-radius: calc(var(--radius) * 2); }
   .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .ticks li { padding-left: 1.4rem; position: relative; font-weight: 500; }
-  .ticks li::before { content: ''; position: absolute; left: 0; top: 0.45rem; width: 0.6rem; height: 0.75rem; background: var(--sky);
-    clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 0.45rem; width: 0.6rem; height: 0.75rem; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
 
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
   .gallery--3 { grid-template-columns: repeat(3, 1fr); }
