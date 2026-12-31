@@ -8,6 +8,7 @@ import CarrierStrip from '../components/CarrierStrip.astro';
 import WorldMap from '../components/WorldMap.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Icon from '../components/Icon.astro';
+import Counter from '../components/Counter.astro';
 import { photos } from '../data/photos';
 import { stock, stockAlt } from '../data/stock';
 import {
@@ -40,10 +41,10 @@ const whyPoints = [
   <!-- Why SkyBarge -->
   <section class="section section--mist why">
     <div class="wrap why__grid">
-      <div class="why__media">
+      <div class="why__media shine shine--group">
         <Picture src={stock.airCargo} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 900px) 92vw, 560px"
           alt={stockAlt.airCargo} loading="lazy" class="why__photo" />
-        <div class="why__badge"><strong>20+</strong><span>years moving cargo for Indian businesses</span></div>
+        <div class="why__badge"><strong><Counter value="20+" /></strong><span>years moving cargo for Indian businesses</span></div>
       </div>
       <div>
         <p class="kicker">Why SkyBarge</p>
@@ -104,7 +105,7 @@ const whyPoints = [
         </li>
       </ul>
 
-      <div class="beyond">
+      <div class="beyond shine">
         <Picture src={stock.heavyLift} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 520px"
           alt={stockAlt.heavyLift} loading="lazy" class="beyond__photo" />
         <div class="beyond__body">
@@ -181,7 +182,7 @@ const whyPoints = [
         <p>Our team joined member forwarders from across the network to meet partners face to face and open new trade lanes for our clients.</p>
         <a class="btn btn--ghost" href="/news-events/">See all news & events</a>
       </div>
-      <div class="news__photos">
+      <div class="news__photos shine">
         <Picture src={photos.gcaStage} formats={['avif', 'webp']} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 520px"
           alt="SkyBarge with fellow members on stage at the Geo Cargo Alliance conference" loading="lazy" />
         <Picture src={photos.gcaSpeech} formats={['avif', 'webp']} widths={[320, 520]} sizes="(max-width: 860px) 45vw, 255px"
@@ -220,13 +221,16 @@ const whyPoints = [
   .why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .why__media { position: relative; }
   .why__media :global(.why__photo) { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 25% 95%; border-radius: calc(var(--radius) * 1.6); }
+  .why__media :global(picture) { border-radius: calc(var(--radius) * 1.6); }
   .why__badge {
-    position: absolute; right: -1rem; bottom: 2rem;
+    position: absolute; right: -1rem; bottom: 2rem; overflow: hidden;
     background: var(--deep); color: var(--white);
     border-radius: var(--radius); padding: 1.1rem 1.3rem; max-width: 13rem;
     box-shadow: 0 18px 40px rgba(13, 45, 68, 0.28);
   }
-  .why__badge strong { display: block; font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; }
+  .why__badge::before { content: ''; position: absolute; right: 2.4rem; top: 2.4rem; width: 10px; height: 10px; border-radius: 50%; animation: card-pulse 2s infinite; }
+  .why__badge strong, .why__badge > span { position: relative; }
+  .why__badge strong { display: block; font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .why__badge span { font-size: var(--fs-small); color: #eaf5fc; }
   .why__list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
   .why__list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
@@ -332,6 +336,7 @@ const whyPoints = [
   /* News */
   .news__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .news__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .news__photos :global(picture) { border-radius: var(--radius); }
   .news__photos :global(picture:first-child) { grid-column: 1 / -1; }
   .news__photos :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); aspect-ratio: 16 / 10; }
 

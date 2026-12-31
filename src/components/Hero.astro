@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/stock/hero-desktop.webp';
 import heroMobile from '../assets/stock/hero-mobile.webp';
 import type { ImageMetadata } from 'astro';
+import Counter from './Counter.astro';
 import { logo } from '../data/logos';
 import { company, logisticsServices, stats } from '../data/site';
 
@@ -16,11 +17,6 @@ const mobileAvif = await toSrcset(heroMobile, mobileWidths, 'avif', 55);
 const mobileWebp = await toSrcset(heroMobile, mobileWidths, 'webp', 70);
 const wideAvif = await toSrcset(heroDesktop, widths, 'avif', 50);
 const wideWebp = await toSrcset(heroDesktop, widths, 'webp', 65);
-// Split "20+" / "1000s" into prefix, number and suffix for the count-up animation.
-const counters = stats.map((s) => {
-  const m = s.value.match(/^(\D*)(\d+)(\D*)$/);
-  return { ...s, prefix: m?.[1] ?? '', target: m ? Number(m[2]) : null, suffix: m?.[3] ?? '' };
-});
 const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', quality: 70 });
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -45,13 +41,9 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
 
   <div class="wrap hero__stats-wrap">
     <ul class="stats" aria-label="SkyBarge in numbers">
-      {counters.map((s) => (
+      {stats.map((s) => (
         <li>
-          <strong>
-            {/* Final value stays in the HTML for search engines, screen readers and no-JS visitors. */}
-            <span class="visually-hidden">{s.value}</span>
-            <span aria-hidden="true" class="counter" data-target={s.target} data-prefix={s.prefix} data-suffix={s.suffix}>{s.value}</span>
-          </strong>
+          <strong><Counter value={s.value} /></strong>
           <span>{s.label}</span>
         </li>
       ))}
@@ -68,35 +60,6 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
     </ul>
   </div>
 </section>
-
-<script>
-  // Count-up animation for the stats bar: runs once, when the bar scrolls into view.
-  const counters = document.querySelectorAll<HTMLElement>('.counter[data-target]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (counters.length && !reduce && 'IntersectionObserver' in window) {
-    const render = (el: HTMLElement, n: number) => { el.textContent = `${el.dataset.prefix ?? ''}${n}${el.dataset.suffix ?? ''}`; };
-    const run = (el: HTMLElement) => {
-      const target = Number(el.dataset.target);
-      const duration = 1800;
-      const start = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);          // ease-out: fast start, gentle finish
-        render(el, Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        run(e.target as HTMLElement);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach((el) => { render(el, 0); io.observe(el); });
-  }
-</script>
 
 <style>
   .hero {
@@ -148,7 +111,6 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
   .stats li { padding: 1.5rem 1.75rem; display: grid; gap: 0.15rem; }
   .stats li + li { border-left: 1px solid var(--line); }
   .stats strong { font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--deep); font-variant-numeric: tabular-nums; }
-  .stats strong > span { display: inline; }
   .stats li > span { color: var(--muted); font-size: var(--step--1); }
 
   .modes { border-bottom: 1px solid var(--line); }

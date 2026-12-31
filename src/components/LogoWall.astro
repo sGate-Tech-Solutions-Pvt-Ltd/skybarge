@@ -30,6 +30,8 @@ const { items, folder, captions = false, min = '10rem', centered = false } = Ast
   /* Centered rows, so an odd count never leaves one tile alone on the left. */
   .wall--centered { display: flex; flex-wrap: wrap; justify-content: center; }
   .wall--centered li { flex: 0 1 var(--min); }
+  /* Phones: always two logos per row. */
+  @media (max-width: 480px) { .wall--centered li { flex-basis: calc(50% - 0.5rem); min-width: 0; } }
   .wall__cap { margin-top: 0.7rem; display: grid; gap: 0.15rem; line-height: var(--lh-tight); }
   .wall__cap strong { color: var(--deep); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
   .wall__cap span { color: var(--muted); font-size: var(--fs-small); }

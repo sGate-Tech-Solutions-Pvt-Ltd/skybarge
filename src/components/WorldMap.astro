@@ -21,6 +21,20 @@ const offset: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   Singapore: [8, 10, 'start'],
   Mombasa: [-8, 4, 'end'],
 };
+// Label offsets on phones and tablets, where the text is larger.
+const offsetSmall: typeof offset = {
+  Delhi: [11, 20, 'start'],
+  Mumbai: [-11, 10, 'end'],
+  Chennai: [12, 10, 'start'],
+  Dubai: [-9, -4, 'end'],
+  Rotterdam: [-2, -13, 'end'],
+  Frankfurt: [-1, -19, 'start'],
+  'New York': [0, 27, 'middle'],
+  Shanghai: [0, -13, 'middle'],
+  'Hong Kong': [9, 8, 'start'],
+  Singapore: [0, 27, 'middle'],
+  Mombasa: [-9, 8, 'end'],
+};
 const { width, height, land, places, routes, hubs } = map as {
   width: number; height: number; land: string; hubs: string[];
   places: Record<string, [number, number]>;
@@ -28,7 +42,7 @@ const { width, height, land, places, routes, hubs } = map as {
 };
 ---
 <figure class:list={['map', { 'map--compact': compact }]}>
-  <div class="map__scroll">
+  <div class="map__view">
   <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-title map-desc" class="map__svg">
     <title id="map-title">SkyBarge trade lanes</title>
     <desc id="map-desc">Air routes from Delhi to New York, Frankfurt, Dubai and Shanghai, and sea routes from Mumbai and Chennai to Rotterdam, New York, Jebel Ali, Mombasa, Singapore and Hong Kong.</desc>
@@ -82,11 +96,12 @@ const { width, height, land, places, routes, hubs } = map as {
       const [x, y] = places[name];
       const hub = hubs.includes(name);
       const [dx, dy, anchor] = offset[name] ?? [8, 4, 'start'];
+      const [sx, sy, sAnchor] = offsetSmall[name] ?? [dx, dy, anchor];
       return (
         <g class:list={['place', { 'place--hub': hub }]}>
           {hub && <circle cx={x} cy={y} r="9" class="pulse" />}
           <circle cx={x} cy={y} r={hub ? 4.5 : 3} />
-          <text x={x + dx} y={y + dy} text-anchor={anchor}>{name}</text>
+          <text x={x + dx} y={y + dy} text-anchor={anchor} style={`--sx:${sx - dx}px;--sy:${sy - dy}px;--sa:${sAnchor}`}>{name}</text>
         </g>
       );
     })}
@@ -109,10 +124,6 @@ const { width, height, land, places, routes, hubs } = map as {
     });
   apply();
   mq.addEventListener('change', apply);
-  // On phones the map scrolls sideways: start with India in view.
-  document.querySelectorAll<HTMLElement>('.map__scroll').forEach((box) => {
-    if (box.scrollWidth > box.clientWidth) box.scrollLeft = box.scrollWidth * 0.66 - box.clientWidth / 2;
-  });
 </script>
 
 <style>
@@ -138,9 +149,24 @@ const { width, height, land, places, routes, hubs } = map as {
   @keyframes pulse { from { transform: scale(0.5); opacity: 0.5; } to { transform: scale(2); opacity: 0; } }
   .map__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: var(--step--1); color: var(--slate); margin-top: 1rem; }
   .map__legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
-  /* On phones the map keeps a readable size and scrolls sideways. */
+  /* Tablets: larger labels, so they stay readable on the smaller map. */
+  @media (max-width: 1000px) {
+    .place text { font-size: 14.5px; text-anchor: var(--sa); transform: translate(var(--sx), var(--sy)); }
+    .place--hub text { font-size: 15.5px; }
+  }
+  /* Phones: no sideways scroll. Zoom to the trade lanes (x 218-920, y 30-370 of the 1000 x 474 map),
+     edge to edge, with larger labels and icons. */
   @media (max-width: 700px) {
-    .map__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-    .map__svg { min-width: 720px; }
+    .map__view { overflow: hidden; aspect-ratio: 702 / 340; margin-inline: calc(var(--gutter) * -1); }
+    .map__svg { width: calc(100% * 1000 / 702); max-width: none; margin-left: calc(-100% * 218 / 702); margin-top: calc(-100% * 30 / 702); }
+    .place text { font-size: 16px; stroke-width: 4px; }
+    .place--hub text { font-size: 17px; }
+    .route { stroke-width: 2; }
+  }
+  @media (max-width: 480px) {
+    .place text { font-size: 21px; stroke-width: 5px; }
+    .place--hub text { font-size: 22px; }
+    .route { stroke-width: 2.6; }
+    #plane-icon, #ship-icon { transform: scale(1.35); }
   }
 </style>

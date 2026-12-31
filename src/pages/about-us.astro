@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Counter from '../components/Counter.astro';
 import { photos } from '../data/photos';
 import { stock } from '../data/stock';
 import { company, coreValues, vision, mission, stats } from '../data/site';
@@ -16,7 +17,7 @@ import { company, coreValues, vision, mission, stats } from '../data/site';
   <PageHero title="About us" crumbs={[{ label: 'About us' }]} intro={`“${company.tagline}”`} image={stock.oceanShip} />
 
   <section class="section">
-    <div class="wrap story">
+    <div class="wrap story shine">
       <div>
         <p class="kicker">Our story</p>
         <h2>Two decades of freight, from Delhi to the world</h2>
@@ -28,7 +29,7 @@ import { company, coreValues, vision, mission, stats } from '../data/site';
           Our services include Freight Forwarding, Warehousing, Customs Clearance, Certificate of Origin, Phytosanitary Services &amp; more.
         </p>
         <ul class="nums">
-          {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+          {stats.map((s) => <li><strong><Counter value={s.value} /></strong><span>{s.label}</span></li>)}
         </ul>
       </div>
       <Picture src={photos.inspection} formats={['avif', 'webp']} widths={[420, 680]} sizes="(max-width: 860px) 92vw, 440px"
@@ -74,10 +75,11 @@ import { company, coreValues, vision, mission, stats } from '../data/site';
 
 <style>
   .story { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .story :global(picture) { border-radius: calc(var(--radius) * 2); }
   .story :global(.story__photo) { width: 100%; height: auto; border-radius: calc(var(--radius) * 2); }
   .nums { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .nums li { border-top: 3px solid var(--sky); padding-top: 0.75rem; display: grid; }
-  .nums strong { font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--deep); }
+  .nums li { border-top: 3px solid var(--sky); padding-top: 0.75rem; display: grid; align-content: start; }
+  .nums strong { font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--deep); font-variant-numeric: tabular-nums; }
   .nums span { font-size: var(--step--1); color: var(--muted); }
 
   .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }

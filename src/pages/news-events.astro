@@ -37,7 +37,7 @@ const meetings = [
 
   <article class="section">
     <div class="wrap">
-      <div class="lead">
+      <div class="lead shine">
         <div>
           <p class="kicker">22 to 25 May 2026 · Kuala Lumpur, Malaysia</p>
           <h2>Geo Cargo Alliance 2nd Annual Conference</h2>
@@ -53,7 +53,7 @@ const meetings = [
       </div>
 
       <h3 class="sub">Voice, visibility and relationships</h3>
-      <ul class="gallery gallery--3">
+      <ul class="gallery gallery--3 shine">
         {conference.map((c) => (
           <li>
             <Picture src={c.photo} formats={['avif', 'webp']} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 380px" alt={c.alt} loading="lazy" />
@@ -73,7 +73,7 @@ const meetings = [
         <h2>Meeting our partners</h2>
         <p class="lede">We regularly meet freight forwarders, carriers and network partners face to face, building trust and exploring new opportunities together.</p>
       </div>
-      <ul class="gallery gallery--4">
+      <ul class="gallery gallery--4 shine">
         {meetings.map((m) => (
           <li>
             <Picture src={m.photo} formats={['avif', 'webp']} widths={[360, 600]} sizes="(max-width: 700px) 92vw, 290px" alt={m.alt} loading="lazy" />
@@ -85,7 +85,7 @@ const meetings = [
   </article>
 
   <article class="section">
-    <div class="wrap visits">
+    <div class="wrap visits shine">
       <div>
         <p class="kicker">Partner visits</p>
         <h2>Strengthening partnerships</h2>
@@ -107,6 +107,7 @@ const meetings = [
 
 <style>
   .lead { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-bottom: 3rem; }
+  .lead :global(picture) { border-radius: calc(var(--radius) * 2); }
   .lead :global(.lead__photo) { width: 100%; height: auto; border-radius: calc(var(--radius) * 2); }
   .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .ticks li { padding-left: 1.4rem; position: relative; font-weight: 500; }
@@ -117,12 +118,14 @@ const meetings = [
   .gallery--3 { grid-template-columns: repeat(3, 1fr); }
   .gallery--4 { grid-template-columns: repeat(4, 1fr); }
   .gallery li { display: grid; gap: 0.3rem; }
-  .gallery :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: 0.5rem; }
+  .gallery :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .gallery :global(picture) { border-radius: var(--radius); margin-bottom: 0.5rem; }
   .gallery strong { color: var(--deep); }
   .gallery span { color: var(--muted); font-size: var(--fs-small); }
   .quote { margin-top: 2rem; font: var(--fw-semibold) var(--fs-lede)/1.5 var(--font-body); color: var(--deep); border-left: 4px solid var(--sky); padding-left: 1rem; }
   .visits { display: grid; grid-template-columns: 1fr 0.75fr 1fr; gap: 1.5rem; align-items: center; }
   .visits figure { margin: 0; }
+  .visits :global(picture) { border-radius: var(--radius); }
   .visits :global(img) { width: 100%; height: auto; border-radius: var(--radius); max-height: 26rem; object-fit: cover; }
   .visits figcaption { margin-top: 0.5rem; color: var(--muted); font-size: var(--fs-small); }
   @media (max-width: 960px) {

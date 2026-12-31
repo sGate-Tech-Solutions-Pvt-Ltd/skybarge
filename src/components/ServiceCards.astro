@@ -11,7 +11,8 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
 ---
 <ul class="cards">
   {services.map((s, i) => (
-    <li class="card">
+    <li class="card shine shine--group">
+      <span class="card__pulse" aria-hidden="true"></span>
       <div class="card__media">
         <Picture src={stock[s.photo]} formats={['avif', 'webp']} widths={[360, 560, 760]}
           sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 290px" alt={stockAlt[s.photo]}
@@ -51,7 +52,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
   .card { position: relative; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
   .card:has(details[open]) { z-index: 5; }
   .card__media { position: relative; aspect-ratio: 4 / 3; background: var(--mist); border-radius: var(--radius) var(--radius) 0 0; }
-  .card__media :global(picture), .card__media :global(img:not(.card__icon)) { border-radius: var(--radius) var(--radius) 0 0; }
+  .card__media :global(picture) { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
   .card__media :global(img:not(.card__icon)) { width: 100%; height: 100%; object-fit: cover; }
   .card__icon {
     position: absolute; left: 1rem; bottom: -1.4rem;
@@ -59,7 +60,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
     background: var(--white); border-radius: 50%;
     box-shadow: 0 4px 14px rgba(31, 114, 164, 0.2);
   }
-  .card__body { flex: 1; display: flex; flex-direction: column; padding: 2rem 1.25rem 1.25rem; }
+  .card__body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 2rem 1.25rem 1.25rem; }
   .card__body details { margin-top: auto; position: relative; }
   .card__title { font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(--lh-h3); margin-bottom: 0.4rem; }
   .card p { color: var(--muted); font-size: var(--fs-body); margin-bottom: 1rem; }
@@ -92,6 +93,19 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
     clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
   }
   .card__link { display: inline-block; margin-top: 0.9rem; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+
+  /* Hover: card fills with brand blue, a shine crosses the photo, a soft pulse glows bottom right.
+     Only for devices that really hover, so it never sticks after a tap on touch screens. */
+  .card, .card__title, .card p, summary { transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+  .card__pulse { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+  .card__pulse::after { content: ''; position: absolute; right: calc(2.15rem + 3px); bottom: calc(1.25rem + 18px); width: 10px; height: 10px; border-radius: 50%; }
+  @media (hover: hover) {
+    .card:hover { background: var(--deep); border-color: var(--deep); }
+    .card:hover .card__title, .card:hover .card__body > p { color: var(--white); }
+    .card:hover summary, .card:hover details[open] summary { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+    .card:hover .card__pulse { opacity: 1; }
+    .card:hover .card__pulse::after { animation: card-pulse 2s infinite; }
+  }
 
   @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) {

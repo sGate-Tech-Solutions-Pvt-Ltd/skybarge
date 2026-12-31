@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import { logo } from '../data/logos';
 // Scrolling logo strip. Pauses on hover/focus; static row for reduced motion.
-interface Item { name: string; logo: string | null }
+interface Item { name: string; logo: string | null; color?: string }
 interface Props { items: Item[]; folder: string; label: string; reverse?: boolean }
 const { items, folder, label, reverse = false } = Astro.props;
 ---
 <div class:list={['strip', { 'strip--reverse': reverse }]} role="region" aria-label={label} tabindex="0">
   <ul class="strip__track">
     {[...items, ...items].map((it, i) => (
-      <li aria-hidden={i >= items.length ? 'true' : undefined}>
+      <li aria-hidden={i >= items.length ? 'true' : undefined} style={it.color ? `--logo-color:${it.color}` : undefined}>
         {it.logo
           ? <Image src={logo(folder, it.logo)} alt={i < items.length ? it.name : ''} loading="lazy" format="webp" quality={90} />
           : <span class="logo-name">{it.name}</span>}
@@ -36,7 +36,13 @@ const { items, folder, label, reverse = false } = Astro.props;
     background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 0.75rem;
   }
-  .strip img { max-height: 52px; max-width: 100%; width: auto; object-fit: contain; }
+  /* Same hover as the network partner tiles: a light tint of the logo's own colour. */
+  .strip li:hover {
+    background: color-mix(in srgb, var(--logo-color, var(--sky)) 7%, white);
+    border-color: color-mix(in srgb, var(--logo-color, var(--sky)) 40%, white);
+  }
+  /* multiply: white baked into a logo file takes on the tile colour behind it */
+  .strip img { max-height: 52px; max-width: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
   .logo-name { font: var(--fw-bold) 1.125rem/1.2 var(--font-display); color: var(--deep); }
   @keyframes scroll { to { transform: translateX(calc(-50% - 0.5rem)); } }
   @media (prefers-reduced-motion: reduce) {
