@@ -1,11 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-import { nav, services, company } from '../data/site';
+import { nav, logisticsServices, company } from '../data/site';
 import { logo } from '../data/logos';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href) || (href === '/all-services/' && path.startsWith('/services/'));
+// Drop-down links: the logistics services under Services, page sections under About us.
+const menu = nav.map((item) => ({
+  ...item,
+  sub: item.href === '/all-services/' ? logisticsServices.map((s) => ({ label: s.title, href: `/services/${s.page}/` })) : item.sub,
+}));
+// Several services share a page: only mark a link as current when it is the only one for that page.
+const isCurrent = (href: string, sub: { href: string }[]) => isActive(href) && sub.filter((x) => x.href === href).length === 1;
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -20,14 +27,14 @@ const isActive = (href: string) =>
 
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
-        {nav.map((item) => item.href === '/all-services/' ? (
+        {menu.map((item) => item.sub ? (
           <li class="has-sub">
             <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-            <button class="sub-toggle" aria-expanded="false" aria-label="Show services">
+            <button class="sub-toggle" aria-expanded="false" aria-label={`Show ${item.label} menu`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul class="sub">
-              {services.map((s) => <li><a href={`/services/${s.slug}/`} aria-current={isActive(`/services/${s.slug}/`) ? 'page' : undefined}>{s.title}</a></li>)}
+              {item.sub.map((s) => <li><a href={s.href} aria-current={isCurrent(s.href, item.sub) ? 'page' : undefined}>{s.label}</a></li>)}
             </ul>
           </li>
         ) : (
@@ -47,12 +54,20 @@ const isActive = (href: string) =>
     btn.setAttribute('aria-expanded', String(!open));
     navEl?.classList.toggle('is-open', !open);
   });
-  // Services sub-menu: opens by tap on phones and by keyboard everywhere.
+  // Sub-menus: open by tap on phones and by keyboard everywhere.
   document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((t) => {
     t.addEventListener('click', () => {
       const open = t.getAttribute('aria-expanded') === 'true';
       t.setAttribute('aria-expanded', String(!open));
       t.parentElement?.classList.toggle('is-open', !open);
+    });
+  });
+  // Links to a section of the current page don't reload it, so close the menus by hand.
+  document.querySelectorAll<HTMLAnchorElement>('.sub a').forEach((a) => {
+    a.addEventListener('click', () => {
+      a.blur();
+      btn?.setAttribute('aria-expanded', 'false');
+      navEl?.classList.remove('is-open');
     });
   });
 </script>

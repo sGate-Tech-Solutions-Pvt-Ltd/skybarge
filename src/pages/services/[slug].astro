@@ -2,13 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { services, company } from '../../data/site';
+import { services, logisticsServices, company } from '../../data/site';
 import { stock, stockAlt } from '../../data/stock';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
+// Same list as the header's Services menu. Several services share a page: only mark one as current when it is the only one for this page.
+const onThisPage = logisticsServices.filter((s) => s.page === service.slug).length;
 ---
 <Base
   title={service.seoTitle}
@@ -50,8 +52,8 @@ const { service } = Astro.props;
         <nav aria-label="Other services">
           <h2 class="aside-title title-sm">All services</h2>
           <ul>
-            {services.map((s) => (
-              <li><a href={`/services/${s.slug}/`} aria-current={s.slug === service.slug ? 'page' : undefined}>{s.title}</a></li>
+            {logisticsServices.map((s) => (
+              <li><a href={`/services/${s.page}/`} aria-current={s.page === service.slug && onThisPage === 1 ? 'page' : undefined}>{s.title}</a></li>
             ))}
           </ul>
         </nav>

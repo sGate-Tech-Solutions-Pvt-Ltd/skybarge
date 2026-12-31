@@ -17,7 +17,6 @@ const mobileAvif = await toSrcset(heroMobile, mobileWidths, 'avif', 55);
 const mobileWebp = await toSrcset(heroMobile, mobileWidths, 'webp', 70);
 const wideAvif = await toSrcset(heroDesktop, widths, 'avif', 50);
 const wideWebp = await toSrcset(heroDesktop, widths, 'webp', 65);
-const heroStats = stats.filter((s) => s.hero);
 const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', quality: 70 });
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -32,7 +31,7 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
 
   <div class="wrap hero__body">
     <p class="hero__kicker">International freight forwarding <span>since {company.founded}</span></p>
-    <h1 id="hero-title">Large enough to handle, small enough to care.</h1>
+    <h1 id="hero-title"><span>Large enough to handle,</span> <span>small enough to care.</span></h1>
     <p class="hero__lede">Air, sea and land freight, customs clearance and warehousing, managed end to end by one team from 10 cities across India.</p>
     <div class="hero__actions">
       <a class="btn btn--light" href="#quote">Get a quote</a>
@@ -42,7 +41,7 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
 
   <div class="wrap hero__stats-wrap">
     <ul class="stats" aria-label="SkyBarge in numbers">
-      {heroStats.map((s, i) => (<>
+      {stats.map((s, i) => (<>
         {i === 1 && (
           <li class="stats__logo" aria-hidden="true">
             <span class="stats__arrows"><i></i><i></i><i></i></span>
@@ -106,6 +105,11 @@ const fallback = await getImage({ src: heroDesktop, width: 1280, format: 'jpg', 
     line-height: var(--lh-h1);
     max-width: 13ch;
     margin-bottom: 1.25rem;
+  }
+  /* Tablet and desktop: exactly two lines, split after "handle,". Phones wrap naturally. */
+  @media (min-width: 761px) {
+    .hero h1 { max-width: none; }
+    .hero h1 span { display: block; white-space: nowrap; }
   }
   .hero__lede { font-size: var(--fs-lede); line-height: 1.55; font-weight: var(--fw-medium); color: #e2eff7; max-width: 36rem; }
   .hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }

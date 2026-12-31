@@ -15,12 +15,12 @@ import {
   company, process, specializations, beyondCargo, clients, networks, affiliations, airlines, shippingLines,
 } from '../data/site';
 
-const stepIcons = ['enquiry', 'quote', 'documents', 'customs', 'transit', 'delivery'];
+const stepIcons = ['enquiry', 'quote', 'documents', 'customs', 'transit', 'customs', 'delivery'];
 const whyPoints = [
-  { icon: 'machine', title: 'Industry expertise', text: 'Two decades of freight logistics, from carpets and handicrafts to heavy machinery.' },
+  { icon: 'machine', title: 'Industry expertise', text: 'Over three decades of expertise handling General Cargo, Pharma, Time-sensitive, Perishables, Over Dimensional and Project Cargo.' },
   { icon: 'enquiry', title: 'Customer-centric approach', text: 'A named contact for every shipment and personalised solutions, not ticket numbers.' },
-  { icon: 'transit', title: 'Global reach', text: 'Members of WCA, Lognet, COOP, TWIG and Geo Cargo Alliance networks worldwide.' },
-  { icon: 'documents', title: 'Accredited and compliant', text: 'IATA accredited, FIATA member, ISO 9001:2015 certified and MTO-registered NVOCC.' },
+  { icon: 'transit', title: 'Global Access', text: 'Partnering Across Globe through Network platforms of WCA, Lognet, COOP, and Geo Cargo Alliance networks worldwide.' },
+  { icon: 'documents', title: 'Accreditations & Memberships', text: 'IATA accredited, FIATA member, ACAAI member, SEPC member, FICCI member, ISO 9001:2015 certified and MTO & FMC-registered NVOCC.' },
 ];
 ---
 <Base>
@@ -32,7 +32,7 @@ const whyPoints = [
       <div class="head">
         <p class="kicker">What we do</p>
         <h2>One partner for freight, customs and storage</h2>
-        <p class="lede">Open any card to see everything included.</p>
+        <p class="lede lede--bold">"End to End Logistics Solutions Across The Globe"</p>
       </div>
       <ServiceCards headingLevel={3} />
     </div>
@@ -67,7 +67,7 @@ const whyPoints = [
     <div class="wrap">
       <div class="head">
         <p class="kicker">How it moves</p>
-        <h2>From enquiry to delivery in six steps</h2>
+        <h2>From enquiry to delivery in seven steps</h2>
       </div>
       <ol class="steps">
         {process.map((p, i) => (
@@ -151,7 +151,7 @@ const whyPoints = [
     <div class="wrap">
       <div class="head">
         <p class="kicker">Affiliations</p>
-        <h2>Accredited, certified and registered</h2>
+        <h2>Accreditations, certified and registered</h2>
       </div>
       <LogoWall items={affiliations} folder="affiliations" captions min="15rem" />
     </div>
@@ -217,6 +217,7 @@ const whyPoints = [
 </Base>
 
 <style>
+  .lede--bold { font-weight: var(--fw-bold); color: var(--slate); }
   /* Why */
   .why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .why__media { position: relative; }
@@ -241,7 +242,7 @@ const whyPoints = [
   /* Process */
   .steps {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem;
     counter-reset: step;
   }
   .steps li { position: relative; padding-right: 1rem; }
@@ -354,9 +355,9 @@ const whyPoints = [
   @media (max-width: 960px) { .spec { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 700px) { .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .spec li { padding: 1rem; } .spec h3 { hyphens: manual; text-wrap: wrap; } }
-  @media (max-width: 1100px) {
-    .steps { grid-template-columns: repeat(3, 1fr); row-gap: 2rem; }
-    .steps li:nth-child(3)::after { display: none; }
+  @media (max-width: 1199px) {
+    .steps { grid-template-columns: repeat(4, 1fr); row-gap: 2rem; }
+    .steps li:nth-child(4)::after { display: none; }
   }
   @media (max-width: 900px) {
     .why__grid { grid-template-columns: 1fr; }
@@ -372,6 +373,6 @@ const whyPoints = [
     .steps__icon { grid-row: span 3; margin: 0; }
     .steps li:not(:last-child)::after { top: 3.4rem; bottom: 0.2rem; left: 1.55rem; right: auto; width: 2px; height: auto;
       background: repeating-linear-gradient(180deg, rgba(255,255,255,0.55) 0 6px, transparent 6px 11px); }
-    .steps li:nth-child(3)::after { display: block; }
+    .steps li:nth-child(4)::after { display: block; }
   }
 </style>

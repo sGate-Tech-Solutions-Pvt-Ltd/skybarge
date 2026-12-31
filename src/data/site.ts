@@ -25,32 +25,30 @@ export const company = {
 
 export const nav = [
   { label: 'Home', href: '/' },
-  { label: 'About us', href: '/about-us/' },
+  { label: 'About us', href: '/about-us/', sub: [{ label: 'Our vision/mission', href: '/about-us/#vision' }] },
   { label: 'Services', href: '/all-services/' },
-  { label: 'Global network', href: '/global-network/' },
   { label: 'News & events', href: '/news-events/' },
   { label: 'Contact us', href: '/contact-us/' },
 ];
 
 // `labelFirst` shows the label above the number; `unit` is a smaller word after it.
-// `hero` stats also show in the home page banner, either side of the logo. The About page shows all of them.
+// Shown in the home page banner (either side of the logo) and on the About page.
 export const stats = [
-  { value: '20+', unit: 'Years', label: 'Serving for', labelFirst: true, hero: true },
-  { value: '10', label: 'Cities across India' },
-  { value: '5', label: 'Global forwarder networks' },
-  { value: '1,500+', label: 'Satisfied Customers', labelFirst: true, hero: true },
+  { value: '20+', unit: 'Years', label: 'Serving for', labelFirst: true },
+  { value: '1,500+', label: 'Satisfied Customers', labelFirst: true },
 ];
 
 // Slide 3: logistics services, with the PPT's own icons.
+// `page` is the service page each one opens from the header menu.
 export const logisticsServices = [
-  { title: 'Air freight', icon: 'air' },
-  { title: 'Sea freight', icon: 'sea' },
-  { title: 'Land freight', icon: 'land' },
-  { title: 'Project cargo', icon: 'project' },
-  { title: 'Warehousing', icon: 'warehousing' },
-  { title: 'Consolidation & distribution', icon: 'consolidation' },
-  { title: 'Customs clearance', icon: 'customs' },
-  { title: 'Door to door', icon: 'door' },
+  { title: 'Air freight', icon: 'air', page: 'international-freight-forwarding' },
+  { title: 'Sea freight', icon: 'sea', page: 'international-freight-forwarding' },
+  { title: 'Land freight', icon: 'land', page: 'international-freight-forwarding' },
+  { title: 'Project cargo', icon: 'project', page: 'international-freight-forwarding' },
+  { title: 'Warehousing', icon: 'warehousing', page: 'warehousing-distribution' },
+  { title: 'Consolidation & distribution', icon: 'consolidation', page: 'international-freight-forwarding' },
+  { title: 'Customs clearance', icon: 'customs', page: 'custom-clearance' },
+  { title: 'Door to door', icon: 'door', page: 'international-freight-forwarding' },
 ];
 
 export const services = [
@@ -136,8 +134,9 @@ export const process = [
   { title: 'Enquiry', text: 'Share your cargo, route and timeline.' },
   { title: 'Quote', text: 'A clear rate with the right mode and route.' },
   { title: 'Booking & documents', text: 'Space booked, paperwork prepared.' },
-  { title: 'Customs', text: 'Clearance at origin and destination.' },
+  { title: 'Customs At Origin', text: 'Export clearance at origin.' },
   { title: 'Transit', text: 'Tracked by air, sea or road.' },
+  { title: 'Customs At Destination', text: 'Import clearance at destination.' },
   { title: 'Delivery', text: 'Handed over at the door, on time.' },
 ];
 
@@ -170,7 +169,7 @@ export const clients = [
   { name: 'Apollo Tyres Ltd.', logo: 'apollo', color: '#5b2d90' },
   { name: 'Avon Cycle', logo: 'avon', color: '#d3252a' },
   { name: 'Kinetic', logo: 'kinetic', color: '#d40405' },
-  { name: 'Hindustan Surgical & Medical Devices', logo: 'hmd', color: '#183883' },
+  { name: 'Troikaa', logo: 'Troikaa', color: '#ec174f' },
   { name: 'Tynor Orthopedics', logo: 'tynor', color: '#b42896' },
   { name: 'Nahar Group of Companies', logo: 'nahar', color: '#b40d2e' },
   { name: 'Frozen Music', logo: 'frozen-music', color: '#c6b797' },
@@ -229,6 +228,7 @@ export const shippingLines = [
 ];
 
 // Slide 17.
+// "Open in Google Maps" uses `mapUrl` if there is one, otherwise it searches for `map`.
 export const branches = [
   {
     city: 'Delhi',
@@ -237,6 +237,7 @@ export const branches = [
     phones: [{ display: '+91-11-43158900', href: '+911143158900' }],
     email: 'india@skybarge.in',
     map: '06 Club Drive Road, Ghitorni, New Delhi 110030',
+    mapUrl: 'https://maps.app.goo.gl/HMf98ywGJ6dC1HLS6',
   },
   {
     city: 'Mumbai',
@@ -253,6 +254,7 @@ export const branches = [
     phones: [{ display: '+91 44 4859 3838', href: '+914448593838' }],
     email: 'india@skybarge.in',
     map: 'TG Nagar 26th Street, Nanganallur, Chennai 600061',
+    mapUrl: 'https://maps.app.goo.gl/QXGTx5R39jDbJC3Q9',
   },
 ];
 
