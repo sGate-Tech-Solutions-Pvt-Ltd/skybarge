@@ -43,7 +43,7 @@ const officeSchema = branches.map((b) => ({
               {b.phones.map((p) => <><a href={`tel:${p.href}`}>{p.display}</a><br /></>)}
               <a href={`mailto:${b.email}`}>{b.email}</a>
             </p>
-            <a class="offices__map" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.map)}`} target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="offices__map" href={b.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.map)}`} target="_blank" rel="noopener">Open in Google Maps</a>
           </li>
         ))}
       </ul>
