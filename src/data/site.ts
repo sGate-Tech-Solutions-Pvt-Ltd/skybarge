@@ -32,11 +32,13 @@ export const nav = [
   { label: 'Contact us', href: '/contact-us/' },
 ];
 
+// `labelFirst` shows the label above the number; `unit` is a smaller word after it.
+// `hero` stats also show in the home page banner, either side of the logo. The About page shows all of them.
 export const stats = [
-  { value: '20+', label: 'Years of experience' },
+  { value: '20+', unit: 'Years', label: 'Serving for', labelFirst: true, hero: true },
   { value: '10', label: 'Cities across India' },
   { value: '5', label: 'Global forwarder networks' },
-  { value: '1000s', label: 'Happy clients' },
+  { value: '1,500+', label: 'Satisfied Customers', labelFirst: true, hero: true },
 ];
 
 // Slide 3: logistics services, with the PPT's own icons.
@@ -179,7 +181,6 @@ export const networks = [
   { name: 'Lognet Global', detail: 'Member of Lognet, a global forwarders subsidiary of WCA World', logo: 'LognetGlobal', color: '#f69821' },
   { name: 'WCA Inter Global', detail: 'Member of WCA Inter Global, a subsidiary of WCA World', logo: 'WCAInterGlobal', color: '#c127b8' },
   { name: 'The Cooperative Logistics Network', detail: 'Partnering member of the COOP', logo: 'TheCooperativeLogisticsNetwork', color: '#428ec8' },
-  { name: 'TWIG', detail: 'Partnering member of TWIG', logo: 'twing', color: '#a9d01a' },
   { name: 'Geo Cargo Alliance', detail: 'Member of Geo Cargo Alliance', logo: 'GeoCargoAlliance', color: '#d92810' },
 ];
 

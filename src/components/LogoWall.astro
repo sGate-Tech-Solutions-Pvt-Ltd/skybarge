@@ -6,7 +6,7 @@ interface Item { name: string; logo: string | null; detail?: string; color?: str
 interface Props { items: Item[]; folder: string; captions?: boolean; min?: string; centered?: boolean }
 const { items, folder, captions = false, min = '10rem', centered = false } = Astro.props;
 ---
-<ul class:list={['wall', { 'wall--captions': captions, 'wall--centered': centered }]} style={`--min:${min}`}>
+<ul class:list={['wall', { 'wall--captions': captions, 'wall--centered': centered, 'wall--four': items.length === 4 }]} style={`--min:${min}`}>
   {items.map((it) => (
     <li style={it.color ? `--logo-color:${it.color}` : undefined}>
       <div class="logo-tile">
@@ -25,8 +25,10 @@ const { items, folder, captions = false, min = '10rem', centered = false } = Ast
 </ul>
 
 <style>
-  .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min), 1fr)); gap: 1rem; }
+  .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr)); gap: 1rem; }
   .wall--captions { gap: 1.5rem 1.25rem; }
+  /* Four tiles: two per row on tablets, so the fourth is never left alone. */
+  @media (min-width: 481px) and (max-width: 900px) { .wall--four { grid-template-columns: repeat(2, 1fr); } }
   /* Centered rows, so an odd count never leaves one tile alone on the left. */
   .wall--centered { display: flex; flex-wrap: wrap; justify-content: center; }
   .wall--centered li { flex: 0 1 var(--min); }
