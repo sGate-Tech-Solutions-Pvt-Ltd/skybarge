@@ -1,20 +1,20 @@
 ---
-// Number that counts up from 0 when it scrolls into view, e.g. "20+" or "1000s".
+// Number that counts up from 0 when it scrolls into view, e.g. "20+" or "1,500+".
 interface Props { value: string }
 const { value } = Astro.props;
 // Split into prefix, number and suffix. Values without a single number are shown as they are.
-const m = value.match(/^(\D*)(\d+)(\D*)$/);
+const m = value.match(/^(\D*)(\d[\d,]*)(\D*)$/);
 ---
 {/* Final value stays in the HTML for search engines, screen readers and no-JS visitors. */}
 <span class="visually-hidden">{value}</span>
-<span aria-hidden="true" class="counter" data-target={m?.[2]} data-prefix={m?.[1]} data-suffix={m?.[3]}>{value}</span>
+<span aria-hidden="true" class="counter" data-target={m?.[2].replaceAll(',', '')} data-commas={m?.[2].includes(',') ? '' : undefined} data-prefix={m?.[1]} data-suffix={m?.[3]}>{value}</span>
 
 <script>
   // Runs once per number, when it scrolls into view.
   const counters = document.querySelectorAll<HTMLElement>('.counter[data-target]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (counters.length && !reduce && 'IntersectionObserver' in window) {
-    const render = (el: HTMLElement, n: number) => { el.textContent = `${el.dataset.prefix ?? ''}${n}${el.dataset.suffix ?? ''}`; };
+    const render = (el: HTMLElement, n: number) => { el.textContent = `${el.dataset.prefix ?? ''}${'commas' in el.dataset ? n.toLocaleString('en-US') : n}${el.dataset.suffix ?? ''}`; };
     const run = (el: HTMLElement) => {
       const target = Number(el.dataset.target);
       const duration = 1800;

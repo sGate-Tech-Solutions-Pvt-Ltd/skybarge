@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { stock } from '../data/stock';
 import PageHero from '../components/PageHero.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { branches, subOffices, company } from '../data/site';
+import { branches, subOffices } from '../data/site';
 
 const postal: Record<string, { locality: string; region: string; code: string }> = {
   Delhi: { locality: 'New Delhi', region: 'Delhi', code: '110030' },
@@ -29,7 +29,7 @@ const officeSchema = branches.map((b) => ({
   crumbs={[{ label: 'Contact us', href: '/contact-us/' }]}
   schema={officeSchema}
 >
-  <PageHero title="Contact us" crumbs={[{ label: 'Contact us' }]} intro={`We answer enquiries ${company.hours}.`} image={stock.warehouse} />
+  <PageHero title="Contact us" crumbs={[{ label: 'Contact us' }]} image={stock.warehouse} />
 
   <section class="section">
     <div class="wrap">

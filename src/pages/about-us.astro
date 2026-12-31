@@ -29,7 +29,7 @@ import { company, coreValues, vision, mission, stats } from '../data/site';
           Our services include Freight Forwarding, Warehousing, Customs Clearance, Certificate of Origin, Phytosanitary Services &amp; more.
         </p>
         <ul class="nums">
-          {stats.map((s) => <li><strong><Counter value={s.value} /></strong><span>{s.label}</span></li>)}
+          {stats.map((s) => <li class:list={{ 'label-first': s.labelFirst }}><strong><Counter value={s.value} />{s.unit && <small>&nbsp;{s.unit}</small>}</strong><span>{s.label}</span></li>)}
         </ul>
       </div>
       <Picture src={photos.inspection} formats={['avif', 'webp']} widths={[420, 680]} sizes="(max-width: 860px) 92vw, 440px"
@@ -80,6 +80,8 @@ import { company, coreValues, vision, mission, stats } from '../data/site';
   .nums { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .nums li { border-top: 3px solid var(--sky); padding-top: 0.75rem; display: grid; align-content: start; }
   .nums strong { font: var(--fw-bold) var(--fs-figure)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--deep); font-variant-numeric: tabular-nums; }
+  .nums small { font-size: 0.5em; letter-spacing: 0; }
+  .nums .label-first strong { order: 1; }
   .nums span { font-size: var(--step--1); color: var(--muted); }
 
   .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
