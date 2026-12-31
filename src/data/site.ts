@@ -193,6 +193,7 @@ export const affiliations = [
   { name: 'SEPC', detail: 'Services Export Promotion Council', logo: 'sepc', color: '#0c3b75' },
   { name: 'FICCI', detail: 'Member, Federation of Indian Chambers of Commerce & Industry', logo: 'ficci', color: '#028b3a' },
   { name: 'ACAAI', detail: 'Member, Air Cargo Agents Association of India', logo: 'acaai', color: '#08bbee' },
+  { name: 'ACFI', detail: 'Air Cargo Forum India', logo: 'acfi', color: '#0074b8' },
 ];
 
 // Slides 6 and 7. `logo: null` shows the name only (no logo in the PPT).

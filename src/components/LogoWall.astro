@@ -6,7 +6,7 @@ interface Item { name: string; logo: string | null; detail?: string; color?: str
 interface Props { items: Item[]; folder: string; captions?: boolean; min?: string; centered?: boolean }
 const { items, folder, captions = false, min = '10rem', centered = false } = Astro.props;
 ---
-<ul class:list={['wall', { 'wall--captions': captions, 'wall--centered': centered, 'wall--four': items.length === 4 }]} style={`--min:${min}`}>
+<ul class:list={['wall', { 'wall--captions': captions, 'wall--centered': centered, 'wall--four': items.length === 4, 'wall--nine': items.length === 9 }]} style={`--min:${min}`}>
   {items.map((it) => (
     <li style={it.color ? `--logo-color:${it.color}` : undefined}>
       <div class="logo-tile">
@@ -29,12 +29,14 @@ const { items, folder, captions = false, min = '10rem', centered = false } = Ast
   .wall--captions { gap: 1.5rem 1.25rem; }
   /* Four tiles: two per row on tablets, so the fourth is never left alone. */
   @media (min-width: 481px) and (max-width: 900px) { .wall--four { grid-template-columns: repeat(2, 1fr); } }
+  /* Nine tiles: three rows of three on wide screens, instead of 4 + 4 + 1. */
+  @media (min-width: 1000px) { .wall--nine { grid-template-columns: repeat(3, 1fr); } }
   /* Centered rows, so an odd count never leaves one tile alone on the left. */
   .wall--centered { display: flex; flex-wrap: wrap; justify-content: center; }
   .wall--centered li { flex: 0 1 var(--min); }
   /* Phones: always two logos per row. */
   @media (max-width: 480px) { .wall--centered li { flex-basis: calc(50% - 0.5rem); min-width: 0; } }
-  .wall__cap { margin-top: 0.7rem; display: grid; gap: 0.15rem; line-height: var(--lh-tight); }
+  .wall__cap { margin-top: 0.7rem; display: grid; gap: 0.15rem; text-align: center; line-height: var(--lh-tight); }
   .wall__cap strong { color: var(--deep); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
   .wall__cap span { color: var(--muted); font-size: var(--fs-small); }
 

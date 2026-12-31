@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { company, services, branches, subOffices } from '../data/site';
+import { company, logisticsServices, branches, subOffices } from '../data/site';
 import { logo } from '../data/logos';
 import Icon from './Icon.astro';
 // Year of the build, but never earlier than 2027.
@@ -22,7 +22,7 @@ const year = Math.max(2027, new Date().getFullYear());
     <div>
       <h2 class="title-sm">Services</h2>
       <ul>
-        {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}
+        {logisticsServices.map((s) => <li><a href={`/services/${s.page}/`}>{s.title}</a></li>)}
       </ul>
     </div>
     <div>
