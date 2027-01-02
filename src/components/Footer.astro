@@ -17,10 +17,24 @@ const year = Math.max(2027, new Date().getFullYear());
     </div>
     <div>
       <h2 class="title-sm">Offices</h2>
-      <ul>
-        {branches.map((b) => <li><a class="u" href="/contact-us/">{b.city}</a> <span>{b.role.toLowerCase()}</span></li>)}
+      <ul class="route">
+        {branches.map((b) => (
+          <li class:list={{ 'route__head': b.role === 'Head office' }}>
+            <span class="route__stop"><Icon name="mapPin" size={15} /></span>
+            <a href="/contact-us/">{b.city}</a>
+            <span class="route__role">{b.role}</span>
+          </li>
+        ))}
+        <li class="route__subs">
+          <span class="route__stop"></span>
+          <div>
+            <strong>Sub-offices</strong>
+            <div class="route__chips" role="list">
+              {subOffices.map((city) => <span role="listitem">{city}</span>)}
+            </div>
+          </div>
+        </li>
       </ul>
-      <p class="footer__sub">Sub-offices: {subOffices.join(', ')}</p>
     </div>
     <div>
       <h2 class="title-sm">Contact</h2>
@@ -74,19 +88,58 @@ const year = Math.max(2027, new Date().getFullYear());
   .footer h2 { color: var(--white); margin-bottom: 0.9rem; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
   .footer a { color: var(--white); text-decoration: none; }
-  .footer a:hover { text-decoration: underline; color: var(--white); }
+  .footer a:hover { color: #27a5d5; text-decoration: none; }
   .footer li span { color: #c8d4d6; }
   .footer address { font-style: normal; margin-bottom: 1em; }
   .footer a.u { text-decoration: underline; text-underline-offset: 0.2em; }
   .footer ul a { display: inline-block; padding-block: 0.3rem; }
   .footer .footer__menu { gap: 0; }
   .footer .footer__menu a { display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.15rem; line-height: 1.4; }
-  .footer .footer__menu a:hover { color: #27a5d5; text-decoration: none; }
   .footer__menu a::before {
     content: ''; flex: none; width: 0.6rem; height: 0.45rem; background: var(--arrow-blue);
     -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
-  .footer__sub { margin-top: 1rem; color: #c3d1d4; }
+  /* Offices: shipping-route line with a stop per office, ending at the sub-offices. */
+  .footer .route { gap: 0; max-width: 19rem; }
+  .route li { position: relative; display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.7rem; }
+  .route li:not(:last-child)::before {
+    content: ''; position: absolute; top: 1.75rem; bottom: 0; left: calc(0.875rem - 1px);
+    border-left: 2px dashed rgba(140, 205, 240, 0.6);
+  }
+  .footer .route .route__stop {
+    position: relative; flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
+    border: 2px solid #8ccdf0; border-radius: 50%; color: #8ccdf0;
+  }
+  .footer .route .route__head .route__stop { background: var(--white); border-color: var(--white); color: #0b6e9e; }
+  /* Ripple: two rings spread from the head office pin. */
+  .route .route__head .route__stop::before,
+  .route .route__head .route__stop::after {
+    content: ''; position: absolute; inset: -2px; border: 2px solid #8ccdf0; border-radius: 50%;
+    opacity: 0; pointer-events: none; animation: route-ripple 2.8s ease-out infinite;
+  }
+  .route .route__head .route__stop::after { animation-delay: 0.7s; }
+  @keyframes route-ripple {
+    0% { transform: scale(1); opacity: 0.8; }
+    70%, 100% { transform: scale(1.7); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route .route__head .route__stop::before,
+    .route .route__head .route__stop::after { animation: none; }
+  }
+  .footer .route a { padding-block: 0; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+  .footer .route .route__role {
+    padding: 0.1rem 0.55rem; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
+    font-size: 0.75rem; line-height: 1.4;
+  }
+  .footer .route .route__head .route__role { background: #0b6e9e; border-color: #0b6e9e; color: var(--white); }
+  .route .route__subs { align-items: flex-start; padding-bottom: 0; }
+  .footer .route .route__subs .route__stop { width: 0.75rem; height: 0.75rem; margin: 0.3rem 0.5rem 0; background: #8ccdf0; }
+  .route__subs strong { color: var(--white); font-weight: var(--fw-semibold); }
+  .route__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+  .footer .route .route__chips span {
+    padding: 0.15rem 0.45rem; background: rgba(0, 0, 0, 0.08); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 999px;
+    color: #d3dfe2; font-size: 0.75rem; line-height: 1.4;
+  }
   /* Social links: tinted pill, network colour behind the icon, network name beside it. */
   .footer .social { gap: 0.6rem; }
   .footer .social a {
