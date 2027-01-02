@@ -8,20 +8,10 @@ const year = Math.max(2027, new Date().getFullYear());
 ---
 <footer class="footer">
   <div class="wrap footer__grid">
-    <div class="footer__brand">
-      <a href="/" class="footer__logo">
-        <Image src={logo('logo', 'skybarge-logo')} alt={`${company.brand}: ${company.tagline}`} height={48} densities={[1, 2]} loading="lazy" />
-      </a>
-      <p>International freight forwarding, customs clearance and logistics from India since {company.founded}.</p>
-      <ul class="social">
-        {company.social.map((s) => (
-          <li><a href={s.href} rel="noopener" target="_blank" aria-label={`SkyBarge on ${s.label}`} title={s.label}><Icon name={s.label} size={18} stroke={2} /></a></li>
-        ))}
-      </ul>
-    </div>
+  
     <div>
       <h2 class="title-sm">Services</h2>
-      <ul>
+      <ul class="footer__menu">
         {logisticsServices.map((s) => <li><a href={`/services/${s.page}/`}>{s.title}</a></li>)}
       </ul>
     </div>
@@ -41,6 +31,21 @@ const year = Math.max(2027, new Date().getFullYear());
         <li><Icon name="clock" size={18} class="ci" /><span class="footer__hours">{company.hours}</span></li>
       </ul>
     </div>
+
+  <div class="footer__brand">
+      <h2 class="title-sm">Follow us</h2>
+     <!-- <p>International freight forwarding, customs clearance and logistics from India since {company.founded}.</p>-->
+      <ul class="social">
+        {company.social.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" target="_blank" aria-label={`SkyBarge on ${s.label}`} title={s.label} data-network={s.label}>
+              <span class="social__icon"><Icon name={s.label} size={18} stroke={2} /></span>
+              <span class="social__name">{s.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
   <div class="wrap footer__legal">
     <p>© {year} {company.name}. All rights reserved.</p>
@@ -55,7 +60,7 @@ const year = Math.max(2027, new Date().getFullYear());
     height: 6px;
     background: linear-gradient(90deg, var(--sky), var(--deep));
   }
-  .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; padding-block: 3.5rem 2.5rem; }
+  .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1.4fr 1.4fr 1.1fr; padding-block: 3.5rem 2.5rem; }
   .footer__logo {
     display: inline-block;
     background: var(--white);
@@ -74,15 +79,36 @@ const year = Math.max(2027, new Date().getFullYear());
   .footer address { font-style: normal; margin-bottom: 1em; }
   .footer a.u { text-decoration: underline; text-underline-offset: 0.2em; }
   .footer ul a { display: inline-block; padding-block: 0.3rem; }
-  .footer__sub { margin-top: 1rem; color: #c3d1d4; }
-  .social { display: flex !important; flex-wrap: wrap; gap: 0.6rem !important; }
-  .footer .social a {
-    display: grid; place-items: center;
-    width: 2.5rem; height: 2.5rem; padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%;
-    transition: background-color 0.15s, border-color 0.15s;
+  .footer .footer__menu { gap: 0; }
+  .footer .footer__menu a { display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.15rem; line-height: 1.4; }
+  .footer .footer__menu a:hover { color: #27a5d5; text-decoration: none; }
+  .footer__menu a::before {
+    content: ''; flex: none; width: 0.6rem; height: 0.45rem; background: var(--arrow-blue);
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
   }
-  .footer .social a:hover { background: var(--sky); border-color: var(--sky); }
+  .footer__sub { margin-top: 1rem; color: #c3d1d4; }
+  /* Social links: tinted pill, network colour behind the icon, network name beside it. */
+  .footer .social { gap: 0.6rem; }
+  .footer .social a {
+    display: flex; align-items: stretch;
+    width: 100%; max-width: 11rem; height: 2.3rem; padding: 0;
+    background: var(--white); border-radius: 999px; overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .footer .social a:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+  .footer .social .social__icon { flex: none; width: 3rem; display: grid; place-items: center; color: var(--white); background: var(--deep); }
+  .footer .social [data-network='Facebook'] .social__icon { background: linear-gradient(180deg, #0062e0, #1877f2); }
+  .footer .social [data-network='Facebook'] :global(svg) { fill: currentColor; stroke: none; }
+  .footer .social [data-network='LinkedIn'] .social__icon { background: #0a66c2; }
+  .footer .social [data-network='Instagram'] .social__icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+  .footer .social [data-network='Facebook'] { background: #e3eeff; }
+  .footer .social [data-network='LinkedIn'] { background: #e1f0fb; }
+  .footer .social [data-network='Instagram'] { background: #ffe6fa; }
+  .footer .social .social__name {
+    flex: 1; min-width: 0; align-self: center; padding-inline: 0.7rem 0.9rem;
+    color: var(--slate); font-size: var(--fs-small); font-weight: var(--fw-bold); text-transform: uppercase; line-height: 1.4;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .footer__contact { gap: 0.7rem !important; }
   .footer__contact li { display: grid; grid-template-columns: 18px 1fr; gap: 0.7rem; align-items: start; }
   .footer__contact :global(.ci) { color: #8ccdf0; margin-top: 0.15rem; }
